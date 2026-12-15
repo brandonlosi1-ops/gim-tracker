@@ -54,3 +54,4 @@ dialog{background:var(--panel);color:var(--text);border:2px solid var(--edge);pa
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .team{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
 #impmsg{margin:8px 0 0;color:var(--gold)}#impmsg:empty{display:none}
+.item.part{box-shadow:inset 3px 0 var(--gold)}

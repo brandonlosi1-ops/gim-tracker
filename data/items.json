@@ -1,5 +1,5 @@
 {
- "_help": "type gear counts toward completion. pet, jar, cosmetic and other are listed but hidden. equip is used only by the gear planner. trade=false means only its holder can wear it. goal is how many the group wants.",
+ "_help": "type gear counts toward completion. pet, jar, cosmetic and other are listed but hidden. equip is used only by the gear planner. trade=false means only its holder can wear it. goal is how many one finished set needs (1 if left out). The site multiplies it by the default amount on Team & import.",
  "items": {
   "Abyssal bludgeon": { "icon": "Abyssal bludgeon", "slot": "2h", "trade": true, "type": "equip" },
   "Abyssal dagger": { "icon": "Abyssal dagger", "slot": "weapon", "trade": true, "type": "gear" },
