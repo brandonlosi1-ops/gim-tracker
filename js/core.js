@@ -1,6 +1,6 @@
 /* All the maths, with no page code. Data comes from the /data folder. */
 const Core = (() => {
-  let D = {}, bySlug = {}, byLower = {}, sufRe, same = {}, keep = {}, recipes = {}, usedIn = {}, sections = [], gearSources = {}, finished = {}, partOf = {};
+  let D = {}, bySlug = {}, byLower = {}, sufRe, same = {}, keep = {}, recipes = {}, usedIn = {}, sections = [], gearSources = {}, finished = {}, partOf = {}, countsAs = {};
   const HOLDERS = ["p1", "p2", "p3", "p4", "p5", "gs"], PLAYERS = HOLDERS.slice(0, 5);
   const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -12,6 +12,7 @@ const Core = (() => {
     bySlug = {}; byLower = {}; usedIn = {};
     for (const n in D.items) { bySlug[slug(n)] = n; byLower[n.toLowerCase()] = n; }
     for (const p in recipes) for (const part in recipes[p]) (usedIn[part] = usedIn[part] || []).push([p, recipes[p][part]]);
+    countsAs = {}; for (const i in D.items) countsAs[i] = (usedIn[i] || []).concat((v.upgraded[i] || []).filter(p => !(usedIn[i] || []).some(u => u[0] === p)).map(p => [p, 1]));
     const R = D.raids;
     sections = [
       ["cox", "Chambers of Xeric", ["cox", "coxcm"]], ["tob", "Theatre of Blood", ["tob", "tobhm"]],
@@ -70,7 +71,7 @@ const Core = (() => {
       for (const s in i) if (bySlug[s]) raw[h][bySlug[s]] = imp[h][bySlug[s]] = i[s];
       for (const s in m) if (bySlug[s] && m[s]) { man[h][bySlug[s]] = m[s]; raw[h][bySlug[s]] = Math.max(0, (raw[h][bySlug[s]] || 0) + m[s]); }
     }
-    const count = (h, item) => (raw[h][item] || 0) + (finished[item] ? finished[item].also.reduce((t, p) => t + (raw[h][p] || 0), 0) : 0) + (usedIn[item] || []).reduce((t, [p, n]) => t + (raw[h][p] || 0) * n, 0);
+    const count = (h, item) => (raw[h][item] || 0) + (finished[item] ? finished[item].also.reduce((t, p) => t + (raw[h][p] || 0), 0) : 0) + countsAs[item].reduce((t, [p, n]) => t + (raw[h][p] || 0) * n, 0);
     const cache = {};
     const total = item => cache[item] ?? (cache[item] = HOLDERS.reduce((t, h) => t + count(h, item), 0));
     const sets = (state.settings || {}).goal || 5; // how many full sets the group wants unless an item has its own number
@@ -82,7 +83,7 @@ const Core = (() => {
     const need = item => Math.max(D.items[item].type === "part" ? 0 : lacking(item), partOf[item] ? build().short[item] || 0 : 0);
     const parts = item => finished[item] ? build().items[item] || null : null;
     const progress = item => { const g = goal(item); return lacking(item) ? Math.min(1, (total(item) + (parts(item) ? parts(item).done : 0)) / g) : 1; };
-    return { raw, imp, man, count, total, goal, baseGoal, sets, need, parts, progress };
+    return { raw, imp, man, count, total, goal, baseGoal, sets, need, lacking, parts, progress };
   }
   // Hands out loose pieces one copy at a time, always to the copy closest to done, so a piece is never counted twice.
   function builds(raw, lacking, total) {
@@ -177,7 +178,7 @@ const Core = (() => {
     const best = {}, quick = {}, need = own.need, rows = [];
     for (const src of allSources(state, wom)) for (const d of src.drops) {
       if (partOf[d.item] && d.p > 0) { const h = 1 / d.p / src.kph; if (!quick[d.item] || h < quick[d.item].h) quick[d.item] = { h, src, d }; }
-      const n = need(d.item); if (D.items[d.item].type === "part" || !n || !counts(state, d.item) || !(d.p > 0)) continue;
+      const n = own.lacking(d.item); if (D.items[d.item].type === "part" || !n || !counts(state, d.item) || !(d.p > 0)) continue;
       const kills = expectedKills(src, d, n, need), hours = kills / src.kph;
       if (!best[d.item] || hours < best[d.item].hours) best[d.item] = { item: d.item, src, kills, hours, need: n, rate: d.rate };
     }
@@ -306,6 +307,6 @@ const Core = (() => {
       .sort((a, b) => a.hours / a.sum - b.hours / b.sum);
   }
   return { init, canon, known, slug, parseExport, ownership, counts, parseRate, bossSource, bossKph, womKph, raidSetup, allSources, ranking, simulate, expectedKills, plan, upgrades, ladder, SLOTS, HOLDERS, PLAYERS,
-    get data() { return D; }, get sections() { return sections; }, name: s => bySlug[s], recipes: () => recipes, finished: i => finished[i], partOf: i => partOf[i] || [], usedIn: i => usedIn[i] || [] };
+    get data() { return D; }, get sections() { return sections; }, name: s => bySlug[s], recipes: () => recipes, finished: i => finished[i], partOf: i => partOf[i] || [], usedIn: i => countsAs[i] || [] };
 })();
 if (typeof module !== "undefined") module.exports = Core;
