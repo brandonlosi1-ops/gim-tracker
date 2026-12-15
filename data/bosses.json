@@ -1,0 +1,1242 @@
+{
+ "_help": "rate examples: 1/512, 2x1/1,024 (two rolls), 1/100*62/128 (chance of a chance). set = pieces that do not repeat until complete. kph is the default if Wise Old Man cannot be reached.",
+ "bosses": [
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Karil's coif", "rate": "7x1/2,448" },
+    { "item": "Karil's leathertop", "rate": "7x1/2,448" },
+    { "item": "Karil's leatherskirt", "rate": "7x1/2,448" },
+    { "item": "Karil's crossbow", "rate": "7x1/2,448" },
+    { "item": "Ahrim's hood", "rate": "7x1/2,448" },
+    { "item": "Ahrim's robetop", "rate": "7x1/2,448" },
+    { "item": "Ahrim's robeskirt", "rate": "7x1/2,448" },
+    { "item": "Ahrim's staff", "rate": "7x1/2,448" },
+    { "item": "Dharok's helm", "rate": "7x1/2,448" },
+    { "item": "Dharok's platebody", "rate": "7x1/2,448" },
+    { "item": "Dharok's platelegs", "rate": "7x1/2,448" },
+    { "item": "Dharok's greataxe", "rate": "7x1/2,448" },
+    { "item": "Guthan's helm", "rate": "7x1/2,448" },
+    { "item": "Guthan's platebody", "rate": "7x1/2,448" },
+    { "item": "Guthan's chainskirt", "rate": "7x1/2,448" },
+    { "item": "Guthan's warspear", "rate": "7x1/2,448" },
+    { "item": "Torag's helm", "rate": "7x1/2,448" },
+    { "item": "Torag's platebody", "rate": "7x1/2,448" },
+    { "item": "Torag's platelegs", "rate": "7x1/2,448" },
+    { "item": "Torag's hammers", "rate": "7x1/2,448" },
+    { "item": "Verac's helm", "rate": "7x1/2,448" },
+    { "item": "Verac's brassard", "rate": "7x1/2,448" },
+    { "item": "Verac's plateskirt", "rate": "7x1/2,448" },
+    { "item": "Verac's flail", "rate": "7x1/2,448" },
+    { "item": "Bolt rack", "rate": "7x125/1,012" }
+   ],
+   "id": "barrows",
+   "kph": 22,
+   "name": "Barrows",
+   "note": "Rates assume all six brothers are killed.",
+   "quest": "Priest in Peril",
+   "unit": "chest",
+   "wom": "barrows_chests"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Scurry", "rate": "1/3,000" },
+    { "item": "Scurrius' spine", "rate": "1/33" }
+   ],
+   "id": "scurrius",
+   "kph": 60,
+   "name": "Scurrius",
+   "unit": "kill",
+   "wom": "scurrius"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Baby Mole", "rate": "1/3,000" },
+    { "item": "Immaculate mole skin", "rate": "1/50" }
+   ],
+   "id": "giant_mole",
+   "kph": 97,
+   "name": "Giant Mole",
+   "unit": "kill",
+   "wom": "giant_mole"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Beef", "rate": "1/1,000" },
+    { "item": "Mooleta", "rate": "5/150" },
+    { "item": "Bottomless milk bucket", "rate": "4/150" },
+    { "item": "Cow slippers", "rate": "1/150" }
+   ],
+   "id": "brutus",
+   "kph": 250,
+   "name": "Brutus",
+   "quest": "The Ides of Milk",
+   "unit": "kill",
+   "wom": "brutus"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Hill giant club", "rate": "1/118" }
+   ],
+   "id": "obor",
+   "kph": 12,
+   "name": "Obor",
+   "note": "Needs a giant key for each kill, which is not included in the hours.",
+   "unit": "kill",
+   "wom": "obor"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Bryophyta's essence", "rate": "1/118" }
+   ],
+   "id": "bryophyta",
+   "kph": 9,
+   "name": "Bryophyta",
+   "note": "Needs a mossy key for each kill, which is not included in the hours.",
+   "unit": "kill",
+   "wom": "bryophyta"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Sraracha", "rate": "1/3,000" },
+    { "item": "Jar of Eyes", "rate": "1/2,000" },
+    { "item": "Giant egg sac", "rate": "1/20" },
+    { "item": "Sarachnis cudgel", "rate": "1/384" },
+    { "item": "Pristine spider silk", "rate": "1/50" }
+   ],
+   "id": "sarachnis",
+   "kph": 67,
+   "name": "Sarachnis",
+   "unit": "kill",
+   "wom": "sarachnis"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Steel ring", "rate": "3/131" }
+   ],
+   "id": "deranged",
+   "kph": 95,
+   "name": "Deranged Archaeologist",
+   "quest": "Bone Voyage",
+   "unit": "kill",
+   "wom": "deranged_archaeologist"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Prince Black Dragon", "rate": "1/3,000" },
+    { "item": "Kbd heads", "rate": "1/128" },
+    { "item": "Dragon pickaxe", "rate": "1/1,000" },
+    { "item": "Draconic visage", "rate": "1/5,000" }
+   ],
+   "id": "kbd",
+   "kph": 75,
+   "name": "King Black Dragon",
+   "unit": "kill",
+   "wom": "king_black_dragon"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Kalphite Princess", "rate": "1/3,000" },
+    { "item": "Kq head", "rate": "1/128" },
+    { "item": "Jar of Sand", "rate": "1/2,000" },
+    { "item": "Dragon 2h sword", "rate": "1/256" },
+    { "item": "Dragon chainbody", "rate": "1/128" },
+    { "item": "Dragon pickaxe", "rate": "1/400" }
+   ],
+   "id": "kq",
+   "kph": 37,
+   "name": "Kalphite Queen",
+   "unit": "kill",
+   "wom": "kalphite_queen"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Pet Dagannoth Rex", "rate": "1/5,000" },
+    { "item": "Berserker ring", "rate": "1/128" },
+    { "item": "Warrior ring", "rate": "1/128" },
+    { "item": "Dragon axe", "rate": "1/128" }
+   ],
+   "id": "dk_rex",
+   "kph": 100,
+   "name": "Dagannoth Rex",
+   "quest": "The Fremennik Trials (partial)",
+   "unit": "kill",
+   "wom": "dagannoth_rex"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Pet Dagannoth Prime", "rate": "1/5,000" },
+    { "item": "Seers ring", "rate": "1/128" },
+    { "item": "Dragon axe", "rate": "1/128" },
+    { "item": "Mud battlestaff", "rate": "1/128" }
+   ],
+   "id": "dk_prime",
+   "kph": 100,
+   "name": "Dagannoth Prime",
+   "quest": "The Fremennik Trials (partial)",
+   "unit": "kill",
+   "wom": "dagannoth_prime"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Pet Dagannoth Supreme", "rate": "1/5,000" },
+    { "item": "Archers ring", "rate": "1/128" },
+    { "item": "Dragon axe", "rate": "1/128" },
+    { "item": "Seercull", "rate": "1/128" }
+   ],
+   "id": "dk_supreme",
+   "kph": 100,
+   "name": "Dagannoth Supreme",
+   "quest": "The Fremennik Trials (partial)",
+   "unit": "kill",
+   "wom": "dagannoth_supreme"
+  },
+  {
+   "category": "Varlamore",
+   "drops": [
+    { "item": "Moxi", "rate": "1/3,000" },
+    { "item": "Glacial temotli", "rate": "1/100" },
+    { "item": "Pendant of Ates", "rate": "1/25" },
+    { "item": "Frozen tear", "rate": "6/10" }
+   ],
+   "id": "amoxliatl",
+   "kph": 71,
+   "name": "Amoxliatl",
+   "quest": "The Heart of Darkness",
+   "unit": "kill",
+   "wom": "amoxliatl"
+  },
+  {
+   "category": "Varlamore",
+   "drops": [
+    { "item": "Huberte", "rate": "1/400" },
+    { "item": "Dragon hunter wand", "rate": "1/105" },
+    { "item": "Tome of Earth", "rate": "1/90" },
+    { "item": "Soiled page", "rate": "5/68" },
+    { "item": "Hueycoatl hide", "rate": "11/315" },
+    { "item": "Huasca seed", "rate": "2/68" }
+   ],
+   "id": "hueycoatl",
+   "kph": 20,
+   "name": "The Hueycoatl",
+   "note": "Rates are for a full contribution.",
+   "quest": "Children of the Sun",
+   "unit": "kill",
+   "wom": "the_hueycoatl"
+  },
+  {
+   "category": "Varlamore",
+   "drops": [
+    { "item": "Eclipse Moon chestplate", "set": "eclipse" },
+    { "item": "Eclipse Moon tassets", "set": "eclipse" },
+    { "item": "Eclipse Moon helm", "set": "eclipse" },
+    { "item": "Eclipse atlatl", "set": "eclipse" },
+    { "item": "Blue Moon chestplate", "set": "blue" },
+    { "item": "Blue Moon tassets", "set": "blue" },
+    { "item": "Blue Moon helm", "set": "blue" },
+    { "item": "Blue Moon spear", "set": "blue" },
+    { "item": "Blood Moon chestplate", "set": "blood" },
+    { "item": "Blood Moon tassets", "set": "blood" },
+    { "item": "Blood Moon helm", "set": "blood" },
+    { "item": "Dual macuahuitl", "set": "blood" }
+   ],
+   "id": "moons",
+   "kph": 18,
+   "name": "Moons of Peril",
+   "note": "Assumes all three Moons per chest. Each set has duplicate protection per player, so the hours assume one player opens every chest.",
+   "quest": "Perilous Moons",
+   "sets": { "blood": "1/56", "blue": "1/56", "eclipse": "1/56" },
+   "unit": "chest",
+   "wom": "lunar_chests"
+  },
+  {
+   "category": "Varlamore",
+   "drops": [
+    { "item": "Smol Heredit", "rate": "1/200" },
+    { "item": "Dizana's quiver", "rate": "1/1" },
+    { "item": "Sunfire fanatic cuirass", "rate": "1/24.1" },
+    { "item": "Sunfire fanatic chausses", "rate": "1/24.1" },
+    { "item": "Sunfire fanatic helm", "rate": "1/24.1" },
+    { "item": "Echo crystal", "rate": "1/12.0" },
+    { "item": "Tonalztics of Ralos", "rate": "1/83.2" }
+   ],
+   "id": "colosseum",
+   "kph": 2.7,
+   "name": "Fortis Colosseum",
+   "note": "Rates add up waves 1-12, so every run is assumed to be completed.",
+   "quest": "Children of the Sun",
+   "unit": "full run",
+   "wom": "sol_heredit"
+  },
+  {
+   "category": "Varlamore",
+   "drops": [
+    { "item": "Dom", "rate": "1/250" },
+    { "item": "Avernic treads", "rate": "1/540" },
+    { "item": "Eye of Ayak", "rate": "1/540" },
+    { "item": "Mokhaiotl cloth", "rate": "1/540" }
+   ],
+   "id": "doom",
+   "kph": 18,
+   "name": "Doom of Mokhaiotl",
+   "note": "Counts deep delves (level 9+), which is what Wise Old Man tracks. If you stop at level 8, use 1/140 (cloth), 1/148 (Ayak) and 1/160 (treads) per run and set your runs per hour.",
+   "quest": "The Final Dawn",
+   "unit": "deep delve",
+   "wom": "doom_of_mokhaiotl"
+  },
+  {
+   "category": "Varlamore",
+   "drops": [
+    { "item": "Yami", "rate": "1/2,500" },
+    { "item": "Chasm teleport scroll", "rate": "4/95.11" },
+    { "item": "Oathplate shards", "rate": "1/17.07" },
+    { "item": "Oathplate helm", "rate": "1/600" },
+    { "item": "Oathplate chest", "rate": "1/600" },
+    { "item": "Oathplate legs", "rate": "1/600" },
+    { "item": "Soulflame horn", "rate": "2/600" },
+    { "item": "Forgotten lockbox", "rate": "1/33" },
+    { "item": "Dossier", "rate": "1/12.1" },
+    { "item": "Barrel of demonic tallow", "rate": "5/95.11" }
+   ],
+   "id": "yama",
+   "kph": 18,
+   "name": "Yama",
+   "note": "Rates are for 100% contribution. In a duo each player rolls at their share.",
+   "quest": "A Kingdom Divided",
+   "unit": "kill",
+   "wom": "yama"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Bran", "rate": "1/3,000" },
+    { "item": "Mystic vigour prayer scroll", "rate": "1/75" },
+    { "item": "Fire element staff crown", "rate": "1/75" },
+    { "item": "Desiccated page", "rate": "2x2/55" }
+   ],
+   "id": "titans_branda",
+   "kph": 55,
+   "name": "Royal Titans: Branda",
+   "note": "You loot one Titan per kill, so Branda and Eldric are separate grinds.",
+   "unit": "kill",
+   "wom": "the_royal_titans"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Bran", "rate": "1/3,000" },
+    { "item": "Deadeye prayer scroll", "rate": "1/75" },
+    { "item": "Ice element staff crown", "rate": "1/75" },
+    { "item": "Desiccated page", "rate": "2x2/56" }
+   ],
+   "id": "titans_eldric",
+   "kph": 55,
+   "name": "Royal Titans: Eldric",
+   "note": "You loot one Titan per kill, so Branda and Eldric are separate grinds.",
+   "unit": "kill",
+   "wom": "the_royal_titans"
+  },
+  {
+   "category": "God Wars",
+   "drops": [
+    { "item": "Pet Zilyana", "rate": "1/5,000" },
+    { "item": "Armadyl crossbow", "rate": "1/508" },
+    { "item": "Saradomin hilt", "rate": "1/508" },
+    { "item": "Saradomin sword", "rate": "1/127" },
+    { "item": "Saradomin's light", "rate": "1/254" },
+    { "item": "Godsword shard 1", "rate": "1/762" },
+    { "item": "Godsword shard 2", "rate": "1/762" },
+    { "item": "Godsword shard 3", "rate": "1/762" }
+   ],
+   "id": "zilyana",
+   "kph": 30,
+   "name": "Commander Zilyana",
+   "quest": "Troll Stronghold",
+   "unit": "kill",
+   "wom": "commander_zilyana"
+  },
+  {
+   "category": "God Wars",
+   "drops": [
+    { "item": "Pet General Graardor", "rate": "1/5,000" },
+    { "item": "Bandos chestplate", "rate": "1/381" },
+    { "item": "Bandos tassets", "rate": "1/381" },
+    { "item": "Bandos boots", "rate": "1/381" },
+    { "item": "Bandos hilt", "rate": "1/508" },
+    { "item": "Godsword shard 1", "rate": "1/762" },
+    { "item": "Godsword shard 2", "rate": "1/762" },
+    { "item": "Godsword shard 3", "rate": "1/762" }
+   ],
+   "id": "graardor",
+   "kph": 31,
+   "name": "General Graardor",
+   "quest": "Troll Stronghold",
+   "unit": "kill",
+   "wom": "general_graardor"
+  },
+  {
+   "category": "God Wars",
+   "drops": [
+    { "item": "Pet Kree'arra", "rate": "1/5,000" },
+    { "item": "Armadyl helmet", "rate": "1/381" },
+    { "item": "Armadyl chestplate", "rate": "1/381" },
+    { "item": "Armadyl chainskirt", "rate": "1/381" },
+    { "item": "Armadyl hilt", "rate": "1/508" },
+    { "item": "Godsword shard 1", "rate": "1/762" },
+    { "item": "Godsword shard 2", "rate": "1/762" },
+    { "item": "Godsword shard 3", "rate": "1/762" }
+   ],
+   "id": "kree",
+   "kph": 30,
+   "name": "Kree'arra",
+   "quest": "Troll Stronghold",
+   "unit": "kill",
+   "wom": "kreearra"
+  },
+  {
+   "category": "God Wars",
+   "drops": [
+    { "item": "Pet K'ril Tsutsaroth", "rate": "1/5,000" },
+    { "item": "Staff of the Dead", "rate": "1/508" },
+    { "item": "Zamorakian spear", "rate": "1/127" },
+    { "item": "Steam battlestaff", "rate": "1/127" },
+    { "item": "Zamorak hilt", "rate": "1/508" },
+    { "item": "Godsword shard 1", "rate": "1/762" },
+    { "item": "Godsword shard 2", "rate": "1/762" },
+    { "item": "Godsword shard 3", "rate": "1/762" }
+   ],
+   "id": "kril",
+   "kph": 32,
+   "name": "K'ril Tsutsaroth",
+   "quest": "Troll Stronghold",
+   "unit": "kill",
+   "wom": "kril_tsutsaroth"
+  },
+  {
+   "category": "God Wars",
+   "drops": [
+    { "item": "Nexling", "rate": "1/500" },
+    { "item": "Ancient hilt", "rate": "1/516" },
+    { "item": "Nihil horn", "rate": "1/258" },
+    { "item": "Zaryte vambraces", "rate": "1/172" },
+    { "item": "Torva full helm", "rate": "1/258" },
+    { "item": "Torva platebody", "rate": "1/258" },
+    { "item": "Torva platelegs", "rate": "1/258" },
+    { "item": "Nihil shard", "rate": "5/82" }
+   ],
+   "id": "nex",
+   "kph": 20,
+   "name": "Nex",
+   "note": "Rates are per kill for the whole team.",
+   "quest": "The Frozen Door",
+   "unit": "kill",
+   "wom": "nex"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Pet dark core", "rate": "1/5,000" },
+    { "item": "Elysian sigil", "rate": "1/4,095" },
+    { "item": "Spectral sigil", "rate": "1/1,365" },
+    { "item": "Arcane sigil", "rate": "1/1,365" },
+    { "item": "Holy elixir", "rate": "3/512" },
+    { "item": "Spirit shield", "rate": "8/512" },
+    { "item": "Jar of Spirits", "rate": "1/1,000" }
+   ],
+   "id": "corp",
+   "kph": 10,
+   "name": "Corporeal Beast",
+   "note": "Rates are per kill for the whole team.",
+   "quest": "Summer's End",
+   "unit": "kill",
+   "wom": "corporeal_beast"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Pet Snakeling", "rate": "1/4,000" },
+    { "item": "Tanzanite mutagen", "rate": "2x1/13,107" },
+    { "item": "Magma mutagen", "rate": "2x1/13,107" },
+    { "item": "Jar of Swamp", "rate": "1/3,000" },
+    { "item": "Magic fang", "rate": "2x1/1,024" },
+    { "item": "Serpentine visage", "rate": "2x1/1,024" },
+    { "item": "Tanzanite fang", "rate": "2x1/1,024" },
+    { "item": "Zul-andra teleport", "rate": "2x15/249" },
+    { "item": "Uncut onyx", "rate": "2x1/1,024" },
+    { "item": "Zulrah's scales", "rate": "2x5/249" }
+   ],
+   "id": "zulrah",
+   "kph": 42,
+   "name": "Zulrah",
+   "quest": "Regicide (partial)",
+   "unit": "kill",
+   "wom": "zulrah"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Vorki", "rate": "1/3,000" },
+    { "item": "Vorkath's head", "rate": "1/50" },
+    { "item": "Draconic visage", "rate": "1/5,000" },
+    { "item": "Skeletal visage", "rate": "1/5,000" },
+    { "item": "Jar of Decay", "rate": "1/3,000" },
+    { "item": "Dragonbone necklace", "rate": "1/1,000" }
+   ],
+   "id": "vorkath",
+   "kph": 34,
+   "name": "Vorkath",
+   "quest": "Dragon Slayer II",
+   "unit": "kill",
+   "wom": "vorkath"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Muphin", "rate": "1/2,500" },
+    { "item": "Venator shard", "rate": "1/100" },
+    { "item": "Ancient icon", "rate": "2/100" },
+    { "item": "Frozen cache", "rate": "4/100" },
+    { "item": "Ancient essence", "rate": "60/100" }
+   ],
+   "id": "muspah",
+   "kph": 27,
+   "name": "Phantom Muspah",
+   "quest": "Secrets of the North",
+   "unit": "kill",
+   "wom": "phantom_muspah"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Youngllef", "rate": "1/2,000" },
+    { "item": "Crystal armour seed", "rate": "1/120" },
+    { "item": "Crystal weapon seed", "rate": "1/120" },
+    { "item": "Enhanced crystal weapon seed", "rate": "1/2,000" }
+   ],
+   "id": "gauntlet",
+   "kph": 10,
+   "name": "The Gauntlet",
+   "note": "All gear is provided inside.",
+   "quest": "Song of the Elves",
+   "unit": "run",
+   "wom": "the_gauntlet"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Youngllef", "rate": "1/800" },
+    { "item": "Crystal armour seed", "rate": "1/50" },
+    { "item": "Crystal weapon seed", "rate": "1/50" },
+    { "item": "Enhanced crystal weapon seed", "rate": "1/400" },
+    { "item": "Gauntlet cape", "rate": "1/1" }
+   ],
+   "id": "cg",
+   "kph": 7.2,
+   "name": "The Corrupted Gauntlet",
+   "note": "All gear is provided inside.",
+   "quest": "Song of the Elves",
+   "unit": "run",
+   "wom": "the_corrupted_gauntlet"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Little Nightmare", "rate": "1/800" },
+    { "item": "Inquisitor's mace", "rate": "1/750" },
+    { "item": "Inquisitor's great helm", "rate": "1/420" },
+    { "item": "Inquisitor's hauberk", "rate": "1/420" },
+    { "item": "Inquisitor's plateskirt", "rate": "1/420" },
+    { "item": "Nightmare staff", "rate": "1/300" },
+    { "item": "Volatile orb", "rate": "1/960" },
+    { "item": "Harmonised orb", "rate": "1/960" },
+    { "item": "Eldritch orb", "rate": "1/960" },
+    { "item": "Jar of Dreams", "rate": "1/1,900" }
+   ],
+   "id": "nightmare",
+   "kph": 11,
+   "name": "The Nightmare",
+   "note": "Rates are per kill for teams of up to 5. Larger teams get a small bonus.",
+   "quest": "Priest in Peril",
+   "unit": "kill",
+   "wom": "nightmare"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Little Nightmare", "rate": "1/1,400" },
+    { "item": "Inquisitor's mace", "rate": "31/35,000" },
+    { "item": "Inquisitor's great helm", "rate": "1/700" },
+    { "item": "Inquisitor's hauberk", "rate": "1/700" },
+    { "item": "Inquisitor's plateskirt", "rate": "1/700" },
+    { "item": "Nightmare staff", "rate": "69/35,000" },
+    { "item": "Volatile orb", "rate": "1/1,600" },
+    { "item": "Harmonised orb", "rate": "1/1,600" },
+    { "item": "Eldritch orb", "rate": "1/1,600" },
+    { "item": "Jar of Dreams", "rate": "1/4,000" },
+    { "item": "Slepey tablet", "rate": "1/25" },
+    { "item": "Parasitic egg", "rate": "1/200" }
+   ],
+   "id": "phosani",
+   "kph": 9.3,
+   "name": "Phosani's Nightmare",
+   "note": "Solo only.",
+   "quest": "Priest in Peril",
+   "unit": "kill",
+   "wom": "phosanis_nightmare"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Aggy", "rate": "1/2,000" },
+    { "item": "Hallowfell", "rate": "1/127" },
+    { "item": "Ardeaglais teleport", "rate": "1/25" },
+    { "item": "Jar of Light", "rate": "1/1,000" }
+   ],
+   "id": "mad_angel",
+   "kph": 60,
+   "name": "Mad Angel",
+   "quest": "Fallen From Grace",
+   "unit": "kill",
+   "wom": "mad_angel"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Maggot marquess", "rate": "1/3,500" },
+    { "item": "Crimson kisten", "rate": "1/520" },
+    { "item": "Elder venator fang", "rate": "1/340" }
+   ],
+   "id": "maggot_king",
+   "kph": 30,
+   "name": "Maggot King",
+   "quest": "The Blood Moon Rises",
+   "unit": "kill",
+   "wom": "maggot_king"
+  },
+  {
+   "category": "Desert Treasure II",
+   "drops": [
+    { "item": "Baron", "rate": "1/2,500" },
+    { "item": "Eye of the Duke", "rate": "1/720" },
+    { "item": "Virtus mask", "rate": "1/2,160" },
+    { "item": "Virtus robe top", "rate": "1/2,160" },
+    { "item": "Virtus robe bottom", "rate": "1/2,160" },
+    { "item": "Magus vestige", "rate": "1/720" },
+    { "item": "Ice quartz", "rate": "1/206.6" },
+    { "item": "Frozen tablet", "rate": "1/25.8" },
+    { "item": "Chromium ingot", "rate": "3/720" },
+    { "item": "Awakener's orb", "rate": "1/48.5" }
+   ],
+   "id": "duke",
+   "kph": 37,
+   "name": "Duke Sucellus",
+   "note": "Normal mode. Awakened kills are 3 times as likely to drop uniques.",
+   "quest": "Desert Treasure II",
+   "unit": "kill",
+   "wom": "duke_sucellus"
+  },
+  {
+   "category": "Desert Treasure II",
+   "drops": [
+    { "item": "Lil'viathan", "rate": "1/2,500" },
+    { "item": "Leviathan's lure", "rate": "1/768" },
+    { "item": "Virtus mask", "rate": "1/2,304" },
+    { "item": "Virtus robe top", "rate": "1/2,304" },
+    { "item": "Virtus robe bottom", "rate": "1/2,304" },
+    { "item": "Venator vestige", "rate": "1/768" },
+    { "item": "Smoke quartz", "rate": "1/206" },
+    { "item": "Scarred tablet", "rate": "1/25.8" },
+    { "item": "Chromium ingot", "rate": "3/768" },
+    { "item": "Awakener's orb", "rate": "1/53.6" }
+   ],
+   "id": "leviathan",
+   "kph": 27,
+   "name": "The Leviathan",
+   "note": "Normal mode. Awakened kills are 3 times as likely to drop uniques.",
+   "quest": "Desert Treasure II",
+   "unit": "kill",
+   "wom": "the_leviathan"
+  },
+  {
+   "category": "Desert Treasure II",
+   "drops": [
+    { "item": "Butch", "rate": "1/3,000" },
+    { "item": "Executioner's axe head", "rate": "1/1,088" },
+    { "item": "Virtus mask", "rate": "1/3,264" },
+    { "item": "Virtus robe top", "rate": "1/3,264" },
+    { "item": "Virtus robe bottom", "rate": "1/3,264" },
+    { "item": "Ultor vestige", "rate": "1/1,088" },
+    { "item": "Blood quartz", "rate": "1/204" },
+    { "item": "Strangled tablet", "rate": "1/25.5" },
+    { "item": "Chromium ingot", "rate": "3/1,088" },
+    { "item": "Awakener's orb", "rate": "1/80.6" }
+   ],
+   "id": "vardorvis",
+   "kph": 37,
+   "name": "Vardorvis",
+   "note": "Normal mode. Awakened kills are 3 times as likely to drop uniques.",
+   "quest": "Desert Treasure II",
+   "unit": "kill",
+   "wom": "vardorvis"
+  },
+  {
+   "category": "Desert Treasure II",
+   "drops": [
+    { "item": "Wisp", "rate": "1/2,000" },
+    { "item": "Siren's staff", "rate": "1/512" },
+    { "item": "Virtus mask", "rate": "1/1,536" },
+    { "item": "Virtus robe top", "rate": "1/1,536" },
+    { "item": "Virtus robe bottom", "rate": "1/1,536" },
+    { "item": "Bellator vestige", "rate": "1/512" },
+    { "item": "Shadow quartz", "rate": "1/209.3" },
+    { "item": "Sirenic tablet", "rate": "1/26.2" },
+    { "item": "Chromium ingot", "rate": "3/512" },
+    { "item": "Awakener's orb", "rate": "1/34.5" }
+   ],
+   "id": "whisperer",
+   "kph": 21,
+   "name": "The Whisperer",
+   "note": "Normal mode. Awakened kills are 3 times as likely to drop uniques.",
+   "quest": "Desert Treasure II",
+   "unit": "kill",
+   "wom": "the_whisperer"
+  },
+  {
+   "category": "Slayer bosses",
+   "drops": [
+    { "item": "Abyssal orphan", "rate": "1/100*5/128" },
+    { "item": "Unsired", "rate": "1/100" },
+    { "item": "Abyssal head", "rate": "1/100*10/128" },
+    { "item": "Bludgeon spine", "set": "bludgeon" },
+    { "item": "Bludgeon claw", "set": "bludgeon" },
+    { "item": "Bludgeon axon", "set": "bludgeon" },
+    { "item": "Jar of Miasma", "rate": "1/100*13/128" },
+    { "item": "Abyssal dagger", "rate": "1/100*26/128" },
+    { "item": "Abyssal whip", "rate": "1/100*12/128" }
+   ],
+   "id": "sire",
+   "kph": 44,
+   "name": "Abyssal Sire",
+   "note": "Rates are the Unsired chance times the Font reward chance. Bludgeon pieces do not repeat until you have all three.",
+   "sets": { "bludgeon": "1/100*62/128" },
+   "slayer": 85,
+   "unit": "kill",
+   "wom": "abyssal_sire"
+  },
+  {
+   "category": "Slayer bosses",
+   "drops": [
+    { "item": "Hellpuppy", "rate": "1/3,000" },
+    { "item": "Eternal crystal", "rate": "1/520" },
+    { "item": "Pegasian crystal", "rate": "1/520" },
+    { "item": "Primordial crystal", "rate": "1/520" },
+    { "item": "Jar of Souls", "rate": "1/2,000" },
+    { "item": "Smouldering stone", "rate": "1/520" },
+    { "item": "Key master teleport", "rate": "2/130" }
+   ],
+   "id": "cerberus",
+   "kph": 54,
+   "name": "Cerberus",
+   "slayer": 91,
+   "unit": "kill",
+   "wom": "cerberus"
+  },
+  {
+   "category": "Slayer bosses",
+   "drops": [
+    { "item": "Ikkle Hydra", "rate": "1/3,000" },
+    { "item": "Hydra's claw", "rate": "1/1,001" },
+    { "item": "Hydra tail", "rate": "1/513" },
+    { "item": "Hydra leather", "rate": "1/514" },
+    { "item": "Hydra's fang", "rate": "1/181.1" },
+    { "item": "Hydra's eye", "rate": "1/181.1" },
+    { "item": "Hydra's heart", "rate": "1/181.1" },
+    { "item": "Dragon knife", "rate": "1/2,001" },
+    { "item": "Dragon thrownaxe", "rate": "1/2,000" },
+    { "item": "Jar of Chemicals", "rate": "1/2,000" },
+    { "item": "Alchemical hydra heads", "rate": "1/256" }
+   ],
+   "id": "hydra",
+   "kph": 29,
+   "name": "Alchemical Hydra",
+   "slayer": 95,
+   "unit": "kill",
+   "wom": "alchemical_hydra"
+  },
+  {
+   "category": "Slayer bosses",
+   "drops": [
+    { "item": "Nid", "rate": "1/3,000" },
+    { "item": "Araxyte venom sac", "rate": "1/16" },
+    { "item": "Spider cave teleport", "rate": "8/115" },
+    { "item": "Araxyte fang", "rate": "1/600" },
+    { "item": "Noxious point", "rate": "1/200" },
+    { "item": "Noxious blade", "rate": "1/200" },
+    { "item": "Noxious pommel", "rate": "1/200" },
+    { "item": "Araxyte head", "rate": "1/250" },
+    { "item": "Jar of Venom", "rate": "1/1,500" }
+   ],
+   "id": "araxxor",
+   "kph": 38,
+   "name": "Araxxor",
+   "slayer": 92,
+   "unit": "kill",
+   "wom": "araxxor"
+  },
+  {
+   "category": "Slayer bosses",
+   "drops": [
+    { "item": "Noon", "rate": "1/3000" },
+    { "item": "Black tourmaline core", "rate": "2x1/1,000" },
+    { "item": "Granite gloves", "rate": "2x1/500" },
+    { "item": "Granite ring", "rate": "2x1/500" },
+    { "item": "Granite hammer", "rate": "2x1/750" },
+    { "item": "Jar of Stone", "rate": "1/5000" },
+    { "item": "Granite maul", "rate": "2x1/250" }
+   ],
+   "id": "gg",
+   "kph": 34,
+   "name": "Grotesque Guardians",
+   "slayer": 75,
+   "unit": "kill",
+   "wom": "grotesque_guardians"
+  },
+  {
+   "category": "Slayer bosses",
+   "drops": [
+    { "item": "Pet Kraken", "rate": "1/3,000" },
+    { "item": "Kraken tentacle", "rate": "1/400" },
+    { "item": "Trident of the Seas", "rate": "1/512" },
+    { "item": "Jar of Dirt", "rate": "1/1,000" }
+   ],
+   "id": "kraken",
+   "kph": 90,
+   "name": "Kraken",
+   "slayer": 87,
+   "unit": "kill",
+   "wom": "kraken"
+  },
+  {
+   "category": "Slayer bosses",
+   "drops": [
+    { "item": "Pet Smoke Devil", "rate": "1/3,000" },
+    { "item": "Occult necklace", "rate": "1/350" },
+    { "item": "Smoke battlestaff", "rate": "1/512" },
+    { "item": "Dragon chainbody", "rate": "1/2,000" },
+    { "item": "Jar of Smoke", "rate": "1/2,000" }
+   ],
+   "id": "thermy",
+   "kph": 100,
+   "name": "Thermonuclear Smoke Devil",
+   "slayer": 93,
+   "unit": "kill",
+   "wom": "thermonuclear_smoke_devil"
+  },
+  {
+   "category": "Slayer bosses",
+   "drops": [
+    { "item": "Gull (pet)", "rate": "1/3,000" },
+    { "item": "Jar of Feathers", "rate": "1/2,000" },
+    { "item": "Belle's folly", "rate": "1/75" },
+    { "item": "Gryphon feather", "rate": "2x11/128" }
+   ],
+   "id": "gryphon",
+   "kph": 95,
+   "name": "Shellbane Gryphon",
+   "quest": "Troubled Tortugans",
+   "slayer": 51,
+   "unit": "kill",
+   "wom": "shellbane_gryphon"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Skotos", "rate": "1/65" },
+    { "item": "Jar of Darkness", "rate": "1/200" },
+    { "item": "Dark claw", "rate": "1/25" },
+    { "item": "Dark totem", "rate": "1/128" },
+    { "item": "Uncut onyx", "rate": "1/1,000" },
+    { "item": "Ancient shard", "rate": "75/100" }
+   ],
+   "id": "skotizo",
+   "kph": 38,
+   "name": "Skotizo",
+   "note": "Needs a dark totem for each kill, which is not included in the hours.",
+   "unit": "kill",
+   "wom": "skotizo"
+  },
+  {
+   "category": "Bosses",
+   "drops": [
+    { "item": "Bottomless compost bucket", "rate": "1/35" },
+    { "item": "Iasor seed", "rate": "1/3" },
+    { "item": "Kronos seed", "rate": "1/3" },
+    { "item": "Attas seed", "rate": "1/3" }
+   ],
+   "id": "hespori",
+   "kph": 50,
+   "name": "Hespori",
+   "note": "Needs 65 Farming. Growth time is not included in the hours.",
+   "unit": "kill",
+   "wom": "hespori"
+  },
+  {
+   "category": "TzHaar",
+   "drops": [
+    { "item": "TzRek-Jad", "rate": "1/200" },
+    { "item": "Fire cape", "rate": "1/1" }
+   ],
+   "id": "fight_caves",
+   "kph": 2.2,
+   "name": "TzTok-Jad",
+   "unit": "run",
+   "wom": "tztok_jad"
+  },
+  {
+   "category": "TzHaar",
+   "drops": [
+    { "item": "Jal-Nib-Rek", "rate": "1/100" },
+    { "item": "Infernal cape", "rate": "1/1" }
+   ],
+   "id": "inferno",
+   "kph": 1,
+   "name": "TzKal-Zuk (Inferno)",
+   "unit": "run",
+   "wom": "tzkal_zuk"
+  },
+  {
+   "category": "Wilderness",
+   "drops": [
+    { "item": "Callisto cub", "rate": "1/1,500" },
+    { "item": "Tyrannical ring", "rate": "1/512" },
+    { "item": "Dragon pickaxe", "rate": "1/256" },
+    { "item": "Dragon 2h sword", "rate": "1/256" },
+    { "item": "Claws of Callisto", "rate": "1/196" },
+    { "item": "Voidwaker hilt", "rate": "1/360" }
+   ],
+   "id": "callisto",
+   "kph": 142,
+   "name": "Callisto",
+   "unit": "kill",
+   "wom": "callisto"
+  },
+  {
+   "category": "Wilderness",
+   "drops": [
+    { "item": "Callisto cub", "rate": "1/2,800" },
+    { "item": "Tyrannical ring", "rate": "1/716" },
+    { "item": "Dragon pickaxe", "rate": "1/358" },
+    { "item": "Dragon 2h sword", "rate": "1/358" },
+    { "item": "Claws of Callisto", "rate": "1/618" },
+    { "item": "Voidwaker hilt", "rate": "1/912" }
+   ],
+   "id": "artio",
+   "kph": 50,
+   "name": "Artio",
+   "unit": "kill",
+   "wom": "artio"
+  },
+  {
+   "category": "Wilderness",
+   "drops": [
+    { "item": "Venenatis spiderling", "rate": "1/1,500" },
+    { "item": "Treasonous ring", "rate": "1/512" },
+    { "item": "Dragon pickaxe", "rate": "1/256" },
+    { "item": "Dragon 2h sword", "rate": "1/256" },
+    { "item": "Fangs of Venenatis", "rate": "1/196" },
+    { "item": "Voidwaker gem", "rate": "1/360" }
+   ],
+   "id": "venenatis",
+   "kph": 80,
+   "name": "Venenatis",
+   "unit": "kill",
+   "wom": "venenatis"
+  },
+  {
+   "category": "Wilderness",
+   "drops": [
+    { "item": "Venenatis spiderling", "rate": "1/2,800" },
+    { "item": "Treasonous ring", "rate": "1/716" },
+    { "item": "Dragon pickaxe", "rate": "1/358" },
+    { "item": "Dragon 2h sword", "rate": "1/358" },
+    { "item": "Fangs of Venenatis", "rate": "1/618" },
+    { "item": "Voidwaker gem", "rate": "1/912" }
+   ],
+   "id": "spindel",
+   "kph": 50,
+   "name": "Spindel",
+   "unit": "kill",
+   "wom": "spindel"
+  },
+  {
+   "category": "Wilderness",
+   "drops": [
+    { "item": "Vet'ion jr.", "rate": "1/1,500" },
+    { "item": "Ring of the gods", "rate": "1/512" },
+    { "item": "Dragon pickaxe", "rate": "1/256" },
+    { "item": "Dragon 2h sword", "rate": "1/256" },
+    { "item": "Skull of Vet'ion", "rate": "1/196" },
+    { "item": "Voidwaker blade", "rate": "1/360" }
+   ],
+   "id": "vetion",
+   "kph": 39,
+   "name": "Vet'ion",
+   "unit": "kill",
+   "wom": "vetion"
+  },
+  {
+   "category": "Wilderness",
+   "drops": [
+    { "item": "Vet'ion jr.", "rate": "1/2,800" },
+    { "item": "Ring of the gods", "rate": "1/716" },
+    { "item": "Dragon pickaxe", "rate": "1/358" },
+    { "item": "Dragon 2h sword", "rate": "1/358" },
+    { "item": "Skull of Vet'ion", "rate": "1/618" },
+    { "item": "Voidwaker blade", "rate": "1/912" }
+   ],
+   "id": "calvarion",
+   "kph": 45,
+   "name": "Calvar'ion",
+   "unit": "kill",
+   "wom": "calvarion"
+  },
+  {
+   "category": "Wilderness",
+   "drops": [
+    { "item": "Pet chaos elemental", "rate": "1/300" },
+    { "item": "Dragon pickaxe", "rate": "1/256" },
+    { "item": "Dragon 2h sword", "rate": "2/128" }
+   ],
+   "id": "chaos_ele",
+   "kph": 48,
+   "name": "Chaos Elemental",
+   "unit": "kill",
+   "wom": "chaos_elemental"
+  },
+  {
+   "category": "Wilderness",
+   "drops": [
+    { "item": "Pet chaos elemental", "rate": "1/1,000" },
+    { "item": "Odium shard 1", "rate": "1/256" },
+    { "item": "Malediction shard 1", "rate": "1/256" }
+   ],
+   "id": "chaos_fanatic",
+   "kph": 80,
+   "name": "Chaos Fanatic",
+   "unit": "kill",
+   "wom": "chaos_fanatic"
+  },
+  {
+   "category": "Wilderness",
+   "drops": [
+    { "item": "Odium shard 2", "rate": "1/256" },
+    { "item": "Malediction shard 2", "rate": "1/256" },
+    { "item": "Fedora", "rate": "1/128" }
+   ],
+   "id": "crazy_arch",
+   "kph": 95,
+   "name": "Crazy Archaeologist",
+   "unit": "kill",
+   "wom": "crazy_archaeologist"
+  },
+  {
+   "category": "Wilderness",
+   "drops": [
+    { "item": "Scorpia's offspring", "rate": "1/2,015.75" },
+    { "item": "Odium shard 3", "rate": "1/256" },
+    { "item": "Malediction shard 3", "rate": "1/256" },
+    { "item": "Dragon 2h sword", "rate": "1/128" }
+   ],
+   "id": "scorpia",
+   "kph": 80,
+   "name": "Scorpia",
+   "unit": "kill",
+   "wom": "scorpia"
+  },
+  {
+   "category": "Wilderness",
+   "drops": [
+    { "item": "Viggora's chainmace", "rate": "1/5,333" },
+    { "item": "Craw's bow", "rate": "1/5,333" },
+    { "item": "Thammaron's sceptre", "rate": "1/5,333" },
+    { "item": "Amulet of avarice", "rate": "1/2,667" }
+   ],
+   "estimate": true,
+   "id": "revenants",
+   "kph": 60,
+   "name": "Revenants",
+   "note": "Rates are for revenant dragons on a slayer task. Off task is 5 times rarer, and other revenants differ.",
+   "unit": "kill"
+  },
+  {
+   "category": "Other monsters",
+   "drops": [
+    { "item": "Tormented synapse", "rate": "1/500" },
+    { "item": "Burning claw", "rate": "499/250,000" },
+    { "item": "Guthixian temple teleport", "rate": "1/12" }
+   ],
+   "estimate": true,
+   "id": "tormented",
+   "kph": 35,
+   "name": "Tormented Demons",
+   "quest": "While Guthix Sleeps",
+   "unit": "kill"
+  },
+  {
+   "category": "Other monsters",
+   "drops": [
+    { "item": "Zenyte shard", "rate": "1/300" },
+    { "item": "Ballista limbs", "rate": "1/500" },
+    { "item": "Ballista spring", "rate": "1/500" },
+    { "item": "Light frame", "rate": "1/750" },
+    { "item": "Heavy frame", "rate": "1/1,500" },
+    { "item": "Monkey tail", "rate": "1/1,500" }
+   ],
+   "estimate": true,
+   "id": "gorillas",
+   "kph": 35,
+   "name": "Demonic Gorillas",
+   "quest": "Monkey Madness II",
+   "unit": "kill"
+  },
+  {
+   "category": "Other monsters",
+   "drops": [
+    { "item": "Dragon warhammer", "rate": "1/3,000" }
+   ],
+   "estimate": true,
+   "id": "shamans",
+   "kph": 45,
+   "name": "Lizardman Shamans",
+   "unit": "kill"
+  },
+  {
+   "category": "Other monsters",
+   "drops": [
+    { "item": "Basilisk jaw", "rate": "1/5,000" }
+   ],
+   "estimate": true,
+   "id": "bknights",
+   "kph": 60,
+   "name": "Basilisk Knights",
+   "note": "The Wiki lists 1/5,000 off task and a better rate on a slayer task.",
+   "quest": "The Fremennik Exiles",
+   "slayer": 60,
+   "unit": "kill"
+  },
+  {
+   "category": "Other monsters",
+   "drops": [
+    { "item": "Abyssal whip", "rate": "1/512" },
+    { "item": "Abyssal dagger", "rate": "1/32,000" }
+   ],
+   "estimate": true,
+   "id": "abby_demons",
+   "kph": 200,
+   "name": "Abyssal Demons",
+   "slayer": 85,
+   "unit": "kill"
+  },
+  {
+   "category": "Other monsters",
+   "drops": [
+    { "item": "Leaf-bladed battleaxe", "rate": "1/1,026" }
+   ],
+   "estimate": true,
+   "id": "kurasks",
+   "kph": 90,
+   "name": "Kurasks",
+   "slayer": 70,
+   "unit": "kill"
+  },
+  {
+   "category": "Other monsters",
+   "drops": [
+    { "item": "Black mask", "rate": "1/512" }
+   ],
+   "estimate": true,
+   "id": "cave_horrors",
+   "kph": 140,
+   "name": "Cave Horrors",
+   "quest": "Cabin Fever",
+   "slayer": 58,
+   "unit": "kill"
+  },
+  {
+   "category": "Other monsters",
+   "drops": [
+    { "item": "Dragon defender", "rate": "1/100" }
+   ],
+   "estimate": true,
+   "id": "cyclopes",
+   "kph": 150,
+   "name": "Cyclopes",
+   "note": "Warriors' Guild basement.",
+   "unit": "kill"
+  },
+  {
+   "category": "Other monsters",
+   "drops": [
+    { "item": "Dragon boots", "rate": "1/128" }
+   ],
+   "estimate": true,
+   "id": "spiritual_mages",
+   "kph": 80,
+   "name": "Spiritual Mages",
+   "quest": "Troll Stronghold",
+   "slayer": 83,
+   "unit": "kill"
+  },
+  {
+   "category": "Other monsters",
+   "drops": [
+    { "item": "Blood shard", "rate": "1/1,500" }
+   ],
+   "estimate": true,
+   "id": "vyrewatch",
+   "kph": 150,
+   "name": "Vyrewatch Sentinels",
+   "quest": "Sins of the Father",
+   "unit": "kill"
+  },
+  {
+   "category": "Other monsters",
+   "drops": [
+    { "item": "Aranea boots", "rate": "1/4,000" }
+   ],
+   "estimate": true,
+   "id": "araxytes",
+   "kph": 100,
+   "name": "Araxytes",
+   "note": "The Wiki lists 1/2,000 or 1/4,000 depending on the araxyte.",
+   "quest": "Priest in Peril",
+   "slayer": 92,
+   "unit": "kill"
+  },
+  {
+   "category": "Other monsters",
+   "drops": [
+    { "item": "Aquanite tendon", "rate": "1/3,500" }
+   ],
+   "estimate": true,
+   "id": "aquanites",
+   "kph": 60,
+   "name": "Aquanites",
+   "slayer": 78,
+   "unit": "kill"
+  }
+ ],
+ "built": "2026-12-15"
+}

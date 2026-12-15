@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "state": {
+      ".read": true,
+      ".write": "newData.parent().child('gate').child(newData.parent().child('secret').val()).val() === now"
+    },
+    "ready": {
+      ".read": true,
+      ".write": "newData.parent().child('gate').child(newData.parent().child('secret').val()).val() === now",
+      ".validate": "newData.isBoolean()"
+    },
+    "secret": {
+      ".write": "newData.exists() && (!data.exists() || newData.parent().child('gate').child(data.val()).val() === now)",
+      ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9]{8,40}$/)"
+    },
+    "gate": {
+      "$pass": {
+        ".write": "$pass === newData.parent().parent().child('secret').val() && newData.val() === now"
+      }
+    }
+  }
+}

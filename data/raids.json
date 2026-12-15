@@ -1,0 +1,126 @@
+{
+ "_help": "minutes and points are ESTIMATES per team size (1 = solo). points are per player. weights are the Wiki unique table. perPlayer drops are rolled once for every player.",
+ "raids": {
+  "cox": {
+   "formula": "points",
+   "gear": "cox",
+   "log": ["Olmlet", "Metamorphic dust", "Twisted bow", "Elder maul", "Kodai insignia", "Dragon claws", "Ancestral hat", "Ancestral robe top", "Ancestral robe bottom", "Dinh's bulwark", "Dexterous prayer scroll", "Arcane prayer scroll", "Dragon hunter crossbow", "Twisted buckler", "Torn prayer scroll", "Dark relic", "Onyx", "Twisted ancestral colour kit", "Xeric's guard", "Xeric's warrior", "Xeric's sentinel", "Xeric's general", "Xeric's champion"],
+   "maxPercent": 65.7,
+   "maxRolls": 6,
+   "minutes": { "1": 38, "2": 33, "3": 30, "4": 28, "5": 27 },
+   "name": "Chambers of Xeric",
+   "perPlayer": [
+    { "item": "Torn prayer scroll", "rate": "2x1/33" }
+   ],
+   "points": { "1": 32000, "2": 29000, "3": 28000, "4": 27000, "5": 26000 },
+   "pointsPerPercent": 8676,
+   "short": "CoX",
+   "teams": [1, 2, 3, 4, 5],
+   "weights": { "Ancestral hat": 4, "Ancestral robe bottom": 4, "Ancestral robe top": 4, "Arcane prayer scroll": 14, "Dexterous prayer scroll": 14, "Dinh's bulwark": 3, "Dragon claws": 3, "Dragon hunter crossbow": 4, "Elder maul": 2, "Kodai insignia": 2, "Twisted bow": 2, "Twisted buckler": 4 }
+  },
+  "coxcm": {
+   "formula": "points",
+   "gear": "cox",
+   "maxPercent": 65.7,
+   "maxRolls": 6,
+   "minutes": { "1": 70, "2": 52, "3": 43, "4": 38, "5": 35 },
+   "name": "Chambers of Xeric: Challenge Mode",
+   "perPlayer": [
+    { "item": "Torn prayer scroll", "rate": "2x1/33" }
+   ],
+   "points": { "1": 55000, "2": 48000, "3": 45000, "4": 42000, "5": 40000 },
+   "pointsPerPercent": 8676,
+   "short": "CoX CM",
+   "teams": [1, 2, 3, 4, 5],
+   "weights": { "Ancestral hat": 4, "Ancestral robe bottom": 4, "Ancestral robe top": 4, "Arcane prayer scroll": 12, "Dexterous prayer scroll": 12, "Dinh's bulwark": 3, "Dragon claws": 3, "Dragon hunter crossbow": 4, "Elder maul": 2, "Kodai insignia": 2, "Twisted bow": 2, "Twisted buckler": 4 }
+  },
+  "tfa": {
+   "formula": "flat",
+   "gear": "tfa",
+   "log": ["Orion", "Obligator", "Ascension crossbows", "Zorya's tome", "Rondache", "Horn of Bran", "Fragment of whispering wind", "Fragment of burning fire", "Fragment of deep water", "Fragment of living earth", "Ascension shards", "Archivist's folio", "Living record (tier 1)", "Living record (tier 2)", "Living record (tier 3)", "Living record (tier 4)", "Living record (tier 5)"],
+   "minutes": { "1": 45, "2": 38, "3": 34, "4": 31, "5": 29 },
+   "name": "The Fractured Archive",
+   "perPlayer": [
+    { "item": "Fragment of burning fire", "set": "fragment" },
+    { "item": "Fragment of deep water", "set": "fragment" },
+    { "item": "Fragment of living earth", "set": "fragment" },
+    { "item": "Fragment of whispering wind", "set": "fragment" },
+    { "item": "Orion", "rate": "1/750" }
+   ],
+   "quest": "The Fractured Archive (miniquest)",
+   "sets": { "fragment": "1/14" },
+   "short": "TFA",
+   "teamRate": { "1": "1/17", "2": "1/17", "3": "1/12.5", "4": "1/10.5", "5": "1/9.5" },
+   "teams": [1, 2, 3, 4, 5],
+   "weights": { "Ascension crossbows": 2, "Horn of Bran": 3, "Obligator": 1, "Rondache": 5, "Zorya's tome": 4 }
+  },
+  "toa": {
+   "formula": "toa",
+   "gear": "toa",
+   "invocation": 300,
+   "log": ["Tumeken's guardian", "Tumeken's shadow", "Elidinis' ward", "Masori mask", "Masori body", "Masori chaps", "Lightbearer", "Osmumten's fang", "Thread of Elidinis", "Breach of the Scarab", "Eye of the Corruptor", "Jewel of the Sun", "Jewel of Amascut", "Menaphite ornament kit", "Cursed phalanx", "Masori crafting kit", "Cache of runes", "Icthlarin's shroud (tier 1)", "Icthlarin's shroud (tier 2)", "Icthlarin's shroud (tier 3)", "Icthlarin's shroud (tier 4)", "Icthlarin's shroud (tier 5)", "Remnant of Akkha", "Remnant of Ba-Ba", "Remnant of Kephri", "Remnant of Zebak", "Ancient remnant"],
+   "maxPercent": 55,
+   "minutes": { "1": 32, "2": 30, "3": 28, "4": 27, "5": 26 },
+   "name": "Tombs of Amascut",
+   "perPlayer": [
+    { "item": "Breach of the Scarab", "set": "jewel" },
+    { "item": "Eye of the Corruptor", "set": "jewel" },
+    { "item": "Jewel of Amascut", "set": "jewel" },
+    { "item": "Jewel of the Sun", "set": "jewel" },
+    { "item": "Thread of Elidinis", "rate": "1/10" }
+   ],
+   "points": { "1": 19000, "2": 18000, "3": 17000, "4": 15500, "5": 14500 },
+   "quest": "Beneath Cursed Sands",
+   "sets": { "jewel": "4/50" },
+   "short": "ToA",
+   "teams": [1, 2, 3, 4, 5],
+   "weightsByLevel": [
+    {
+     "level": 300,
+     "weights": { "Elidinis' ward": 3, "Lightbearer": 7, "Masori body": 2, "Masori chaps": 2, "Masori mask": 2, "Osmumten's fang": 7, "Tumeken's shadow": 1 }
+    },
+    {
+     "level": 350,
+     "weights": { "Elidinis' ward": 3, "Lightbearer": 6, "Masori body": 2, "Masori chaps": 2, "Masori mask": 2, "Osmumten's fang": 6, "Tumeken's shadow": 1 }
+    },
+    {
+     "level": 400,
+     "weights": { "Elidinis' ward": 3, "Lightbearer": 5, "Masori body": 2, "Masori chaps": 2, "Masori mask": 2, "Osmumten's fang": 4, "Tumeken's shadow": 1 }
+    },
+    {
+     "level": 450,
+     "weights": { "Elidinis' ward": 3, "Lightbearer": 4, "Masori body": 2, "Masori chaps": 2, "Masori mask": 2, "Osmumten's fang": 4, "Tumeken's shadow": 1 }
+    },
+    {
+     "level": 500,
+     "weights": { "Elidinis' ward": 3, "Lightbearer": 3.5, "Masori body": 2, "Masori chaps": 2, "Masori mask": 2, "Osmumten's fang": 3, "Tumeken's shadow": 1 }
+    }
+   ]
+  },
+  "tob": {
+   "formula": "flat",
+   "gear": "tob",
+   "log": ["Lil' Zik", "Scythe of Vitur", "Ghrazi rapier", "Sanguinesti staff", "Justiciar faceguard", "Justiciar chestguard", "Justiciar legguards", "Avernic defender hilt", "Vial of blood", "Sinhaza shroud tier 1", "Sinhaza shroud tier 2", "Sinhaza shroud tier 3", "Sinhaza shroud tier 4", "Sinhaza shroud tier 5", "Sanguine dust", "Holy ornament kit", "Sanguine ornament kit"],
+   "minutes": { "1": 75, "2": 35, "3": 27, "4": 23, "5": 21 },
+   "name": "Theatre of Blood",
+   "perPlayer": [],
+   "quest": "Priest in Peril",
+   "short": "ToB",
+   "teamRate": { "1": "1/9.1", "2": "1/9.1", "3": "1/9.1", "4": "1/9.1", "5": "1/9.1" },
+   "teams": [1, 2, 3, 4, 5],
+   "weights": { "Avernic defender hilt": 8, "Ghrazi rapier": 2, "Justiciar chestguard": 2, "Justiciar faceguard": 2, "Justiciar legguards": 2, "Sanguinesti staff": 2, "Scythe of Vitur": 1 }
+  },
+  "tobhm": {
+   "formula": "flat",
+   "gear": "tob",
+   "minutes": { "2": 45, "3": 34, "4": 28, "5": 25 },
+   "name": "Theatre of Blood: Hard Mode",
+   "perPlayer": [],
+   "quest": "Priest in Peril",
+   "short": "ToB HM",
+   "teamRate": { "2": "1/7.7", "3": "1/7.7", "4": "1/7.7", "5": "1/7.7" },
+   "teams": [2, 3, 4, 5],
+   "weights": { "Avernic defender hilt": 7, "Ghrazi rapier": 2, "Justiciar chestguard": 2, "Justiciar faceguard": 2, "Justiciar legguards": 2, "Sanguinesti staff": 2, "Scythe of Vitur": 1 }
+  }
+ }
+}
