@@ -1,13 +1,14 @@
 /* All the maths, with no page code. Data comes from the /data folder. */
 const Core = (() => {
-  let D = {}, bySlug = {}, byLower = {}, sufRe, same = {}, keep = {}, recipes = {}, usedIn = {}, sections = [], gearSources = {};
+  let D = {}, bySlug = {}, byLower = {}, sufRe, same = {}, keep = {}, recipes = {}, usedIn = {}, sections = [], gearSources = {}, finished = {}, partOf = {};
   const HOLDERS = ["p1", "p2", "p3", "p4", "p5", "gs"], PLAYERS = HOLDERS.slice(0, 5);
   const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   function init(data) {
     D = data; const v = D.variants;
     sufRe = new RegExp("\\s*\\((?:" + v.suffixes + ")\\)$", "i");
-    same = v.same; keep = {}; v.keep.forEach(k => keep[k.toLowerCase()] = k); recipes = v.made;
+    same = v.same; keep = {}; v.keep.forEach(k => keep[k.toLowerCase()] = k); recipes = v.made; finished = v.finished; partOf = {};
+    for (const f in finished) for (const k in finished[f].parts) (partOf[k] = partOf[k] || []).push(f);
     bySlug = {}; byLower = {}; usedIn = {};
     for (const n in D.items) { bySlug[slug(n)] = n; byLower[n.toLowerCase()] = n; }
     for (const p in recipes) for (const part in recipes[p]) (usedIn[part] = usedIn[part] || []).push([p, recipes[p][part]]);
@@ -18,7 +19,16 @@ const Core = (() => {
     ].map(([id, name, raids]) => ({ id, name, category: "Raids", raids, quest: R[raids[0]].quest, items: R[raids[0]].log }))
       .concat(D.bosses.map(b => ({ id: b.id, name: b.name, category: b.category, boss: b, quest: b.quest, slayer: b.slayer, note: b.note, items: b.drops.map(d => d.item) })));
     gearSources = {};
-    for (const s of sections) for (const i of s.items) (gearSources[i] = gearSources[i] || []).push(s.id);
+    for (const s of sections) {
+      for (const i of s.items) (gearSources[i] = gearSources[i] || []).push(s.id);
+      s.items = finishedOnly(s.items);
+    }
+  }
+
+  // Swaps pieces for what they make. If a boss also drops a piece only one item uses (a hilt), shared pieces (godsword shards) are listed under that item only.
+  function finishedOnly(items) {
+    const isPart = i => D.items[i].type === "part", own = new Set(items.filter(i => isPart(i) && partOf[i].length === 1).map(i => partOf[i][0]));
+    return [...new Set(items.flatMap(i => { if (!isPart(i)) return [i]; const some = partOf[i].filter(f => own.has(f)); return some.length ? some : partOf[i]; }))];
   }
 
   // ---- names and imports
@@ -60,16 +70,53 @@ const Core = (() => {
       for (const s in i) if (bySlug[s]) raw[h][bySlug[s]] = imp[h][bySlug[s]] = i[s];
       for (const s in m) if (bySlug[s] && m[s]) { man[h][bySlug[s]] = m[s]; raw[h][bySlug[s]] = Math.max(0, (raw[h][bySlug[s]] || 0) + m[s]); }
     }
-    const count = (h, item) => (raw[h][item] || 0) + (usedIn[item] || []).reduce((t, [p, n]) => t + (raw[h][p] || 0) * n, 0);
+    const count = (h, item) => (raw[h][item] || 0) + (finished[item] ? finished[item].also.reduce((t, p) => t + (raw[h][p] || 0), 0) : 0) + (usedIn[item] || []).reduce((t, [p, n]) => t + (raw[h][p] || 0) * n, 0);
     const cache = {};
     const total = item => cache[item] ?? (cache[item] = HOLDERS.reduce((t, h) => t + count(h, item), 0));
     const sets = (state.settings || {}).goal || 5; // how many full sets the group wants unless an item has its own number
     const baseGoal = item => (D.items[item].goal ?? 1) * sets;
     const goal = item => (state.goals || {})[slug(item)] ?? baseGoal(item); // 0 means done, no more wanted
-    const need = item => Math.max(0, goal(item) - total(item));
-    return { raw, imp, man, count, total, goal, baseGoal, sets, need };
+    const lacking = item => Math.max(0, goal(item) - total(item));
+    let B; const build = () => B || (B = builds(raw, lacking, total));
+    // a piece is needed as often as the unfinished items call for it
+    const need = item => Math.max(D.items[item].type === "part" ? 0 : lacking(item), partOf[item] ? build().short[item] || 0 : 0);
+    const parts = item => finished[item] ? build().items[item] || null : null;
+    const progress = item => { const g = goal(item); return lacking(item) ? Math.min(1, (total(item) + (parts(item) ? parts(item).done : 0)) / g) : 1; };
+    return { raw, imp, man, count, total, goal, baseGoal, sets, need, parts, progress };
   }
-  const counts = (state, item) => { const t = D.items[item].type; return t === "gear" || !!((state.settings || {}).count || {})[t]; };
+  // Hands out loose pieces one copy at a time, always to the copy closest to done, so a piece is never counted twice.
+  function builds(raw, lacking, total) {
+    const sum = i => HOLDERS.reduce((t, h) => t + (raw[h][i] || 0), 0), loose = {}, half = {}, short = {}, items = {};
+    for (const k in partOf) loose[k] = sum(k);
+    for (const p in D.variants.halfway) half[p] = sum(p);
+    const open = Object.keys(finished).filter(f => lacking(f)).map(f => {
+      const P = finished[f].parts;
+      items[f] = { left: lacking(f), done: 0, ready: 0, next: null, size: Object.values(P).reduce((a, b) => a + b, 0), short: {} };
+      return { f, P, it: items[f], own: total(f), halves: Object.keys(half).filter(p => D.variants.halfway[p].includes(f)).sort((a, b) => Object.keys(recipes[b]).length - Object.keys(recipes[a]).length) };
+    });
+    const look = o => {
+      const via = o.halves.find(p => half[p] > 0), got = {}; let n = 0;
+      for (const k in o.P) { got[k] = Math.min(o.P[k], (via && recipes[via][k] || 0) + loose[k]); n += got[k]; }
+      return { o, via, got, n, f: n / o.it.size };
+    };
+    for (;;) {
+      let best = null;
+      for (const o of open) if (o.it.left) { const c = look(o); if (c.n && (!best || c.f > best.f || (c.f === best.f && o.own < best.o.own))) best = c; }
+      if (!best) break;
+      const { o, via, got } = best; o.it.left--; o.own++; o.it.done += best.f;
+      for (const k in got) loose[k] -= Math.max(0, got[k] - (via && recipes[via][k] || 0));
+      if (via) half[via]--;
+      const lack = {}; for (const k in o.P) if (o.P[k] > got[k]) { lack[k] = o.P[k] - got[k]; o.it.short[k] = (o.it.short[k] || 0) + lack[k]; }
+      if (best.n === o.it.size) o.it.ready++; else if (!o.it.next) o.it.next = { have: best.n, got, lack, via };
+    }
+    for (const o of open) {
+      for (const k in o.P) if (o.it.left) o.it.short[k] = (o.it.short[k] || 0) + o.P[k] * o.it.left;
+      if (!o.it.next && o.it.left) o.it.next = { have: 0, got: {}, lack: { ...o.P } };
+      for (const k in o.it.short) short[k] = (short[k] || 0) + o.it.short[k];
+    }
+    return { items, short };
+  }
+  const counts = (state, item) => { const t = D.items[item].type; return t === "gear" || t === "part" || !!((state.settings || {}).count || {})[t]; };
 
   // ---- drop rates: "1/512", "2x1/1,024", "1/100*62/128"
   function parseRate(s) {
@@ -125,22 +172,34 @@ const Core = (() => {
     if (d.set) { const left = src.drops.filter(x => x.set === d.set && (x.item === d.item || need(x.item) > 0)).length; return (left + 1) / 2 / d.p + (n - 1) / d.p; }
     return n / d.p;
   }
+  // Fastest way to get every copy still wanted. Finished items add up their pieces, and pieces from one boss are hunted together.
   function ranking(state, wom, own) {
-    const best = {}, need = own.need;
+    const best = {}, quick = {}, need = own.need, rows = [];
     for (const src of allSources(state, wom)) for (const d of src.drops) {
-      const n = need(d.item); if (!n || !counts(state, d.item) || !(d.p > 0)) continue;
+      if (partOf[d.item] && d.p > 0) { const h = 1 / d.p / src.kph; if (!quick[d.item] || h < quick[d.item].h) quick[d.item] = { h, src, d }; }
+      const n = need(d.item); if (D.items[d.item].type === "part" || !n || !counts(state, d.item) || !(d.p > 0)) continue;
       const kills = expectedKills(src, d, n, need), hours = kills / src.kph;
       if (!best[d.item] || hours < best[d.item].hours) best[d.item] = { item: d.item, src, kills, hours, need: n, rate: d.rate };
     }
-    return Object.values(best).sort((a, b) => a.hours - b.hours);
+    for (const f in finished) {
+      const b = own.parts(f); if (!b || !Object.keys(b.short).length) continue;
+      const by = {}; let ok = true;
+      for (const k in b.short) { const q = quick[k]; if (!q) { ok = false; break; } (by[q.src.id] = by[q.src.id] || { src: q.src, list: [] }).list.push([q.d, b.short[k]]); }
+      if (!ok) continue;
+      const from = Object.values(by).map(g => { const kills = grind(g.list, 2000).avg; return { src: g.src, kills, hours: kills / g.src.kph }; }).sort((a, b) => b.hours - a.hours);
+      rows.push({ item: f, src: from[0].src, from, kills: from.reduce((t, x) => t + x.kills, 0), hours: from.reduce((t, x) => t + x.hours, 0), need: own.goal(f) - own.total(f), short: b.short });
+    }
+    return Object.values(best).concat(rows).sort((a, b) => a.hours - b.hours);
   }
   function rng(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   const simCache = {};
   // Plays the grind `runs` times until nothing is missing; returns kills (average and 80% luck).
   function simulate(src, state, own, runs = 2000) {
+    return grind(src.drops.map(d => [d, own.need(d.item)]).filter(([d, n]) => n && counts(state, d.item) && d.p > 0), runs);
+  }
+  function grind(list, runs) {
     const solo = [], sets = {}; let floor = 0;
-    for (const d of src.drops) {
-      const n = own.need(d.item); if (!n || !counts(state, d.item) || !(d.p > 0)) continue;
+    for (const [d, n] of list) {
       if (d.set) (sets[d.set] = sets[d.set] || { p: d.p, n: 0 }).n += n;
       else if (d.p >= 0.5) floor = Math.max(floor, n / d.p); else solo.push([d.p, n]);
     }
@@ -247,6 +306,6 @@ const Core = (() => {
       .sort((a, b) => a.hours / a.sum - b.hours / b.sum);
   }
   return { init, canon, known, slug, parseExport, ownership, counts, parseRate, bossSource, bossKph, womKph, raidSetup, allSources, ranking, simulate, expectedKills, plan, upgrades, ladder, SLOTS, HOLDERS, PLAYERS,
-    get data() { return D; }, get sections() { return sections; }, name: s => bySlug[s], recipes: () => recipes, usedIn: i => usedIn[i] || [] };
+    get data() { return D; }, get sections() { return sections; }, name: s => bySlug[s], recipes: () => recipes, finished: i => finished[i], partOf: i => partOf[i] || [], usedIn: i => usedIn[i] || [] };
 })();
 if (typeof module !== "undefined") module.exports = Core;

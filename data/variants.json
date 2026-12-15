@@ -1,5 +1,316 @@
 {
- "_help": "same = other names for one item. suffixes are dropped from the end of a name, such as (uncharged) or (l). keep = names that really are different items. made = items built from drops, where owning one counts as owning its parts.",
+ "_help": "same = other names for one item. suffixes are dropped from the end of a name, such as (uncharged) or (l). keep = names that really are different items. made = items built from drops, where owning one counts as owning its parts. finished = items shown in the lists in place of their pieces, with the pieces one needs and other items that already contain it (also). halfway = partly built items and what they can still become.",
+ "finished": {
+  "Abyssal bludgeon": {
+   "also": [],
+   "parts": { "Bludgeon axon": 1, "Bludgeon claw": 1, "Bludgeon spine": 1 }
+  },
+  "Abyssal tentacle": {
+   "also": [],
+   "parts": { "Kraken tentacle": 1 }
+  },
+  "Accursed sceptre": {
+   "also": [],
+   "parts": { "Skull of Vet'ion": 1, "Thammaron's sceptre": 1 }
+  },
+  "Amulet of blood fury": {
+   "also": [],
+   "parts": { "Blood shard": 1 }
+  },
+  "Amulet of rancour": {
+   "also": [],
+   "parts": { "Araxyte fang": 1, "Zenyte shard": 1 }
+  },
+  "Ancient godsword": {
+   "also": [],
+   "parts": { "Ancient hilt": 1, "Godsword shard 1": 1, "Godsword shard 2": 1, "Godsword shard 3": 1 }
+  },
+  "Ancient sceptre": {
+   "also": ["Blood ancient sceptre", "Ice ancient sceptre"],
+   "parts": { "Ancient icon": 1 }
+  },
+  "Aquanite hopper": {
+   "also": [],
+   "parts": { "Aquanite tendon": 1 }
+  },
+  "Armadyl godsword": {
+   "also": [],
+   "parts": { "Armadyl hilt": 1, "Godsword shard 1": 1, "Godsword shard 2": 1, "Godsword shard 3": 1 }
+  },
+  "Avernic defender": {
+   "also": [],
+   "parts": { "Avernic defender hilt": 1, "Dragon defender": 1 }
+  },
+  "Bandos godsword": {
+   "also": [],
+   "parts": { "Bandos hilt": 1, "Godsword shard 1": 1, "Godsword shard 2": 1, "Godsword shard 3": 1 }
+  },
+  "Bellator ring": {
+   "also": [],
+   "parts": { "Bellator vestige": 1, "Warrior ring": 1 }
+  },
+  "Blade of Saeldor": {
+   "also": [],
+   "parts": { "Enhanced crystal weapon seed": 1 }
+  },
+  "Bone mace": {
+   "also": [],
+   "parts": { "Scurrius' spine": 1 }
+  },
+  "Bone shortbow": {
+   "also": [],
+   "parts": { "Scurrius' spine": 1 }
+  },
+  "Bone staff": {
+   "also": [],
+   "parts": { "Scurrius' spine": 1 }
+  },
+  "Bonecrusher necklace": {
+   "also": [],
+   "parts": { "Hydra tail": 1 }
+  },
+  "Bow of Faerdhinen": {
+   "also": [],
+   "parts": { "Enhanced crystal weapon seed": 1 }
+  },
+  "Brimstone ring": {
+   "also": [],
+   "parts": { "Hydra's eye": 1, "Hydra's fang": 1, "Hydra's heart": 1 }
+  },
+  "Bryophyta's staff": {
+   "also": [],
+   "parts": { "Bryophyta's essence": 1 }
+  },
+  "Burning claws": {
+   "also": [],
+   "parts": { "Burning claw": 2 }
+  },
+  "Confliction gauntlets": {
+   "also": [],
+   "parts": { "Mokhaiotl cloth": 1, "Zenyte shard": 1 }
+  },
+  "Crystal body": {
+   "also": [],
+   "parts": { "Crystal armour seed": 3 }
+  },
+  "Crystal bow": {
+   "also": [],
+   "parts": { "Crystal weapon seed": 1 }
+  },
+  "Crystal halberd": {
+   "also": [],
+   "parts": { "Crystal weapon seed": 1 }
+  },
+  "Crystal helm": {
+   "also": [],
+   "parts": { "Crystal armour seed": 1 }
+  },
+  "Crystal legs": {
+   "also": [],
+   "parts": { "Crystal armour seed": 2 }
+  },
+  "Crystal shield": {
+   "also": [],
+   "parts": { "Crystal weapon seed": 1 }
+  },
+  "Dragon hunter lance": {
+   "also": [],
+   "parts": { "Hydra's claw": 1 }
+  },
+  "Dragonfire shield": {
+   "also": [],
+   "parts": { "Draconic visage": 1 }
+  },
+  "Dragonfire ward": {
+   "also": [],
+   "parts": { "Skeletal visage": 1 }
+  },
+  "Echo boots": {
+   "also": [],
+   "parts": { "Bandos boots": 1, "Black tourmaline core": 1, "Echo crystal": 1 }
+  },
+  "Eldritch Nightmare staff": {
+   "also": [],
+   "parts": { "Eldritch orb": 1, "Nightmare staff": 1 }
+  },
+  "Elidinis' ward (f)": {
+   "also": [],
+   "parts": { "Arcane sigil": 1, "Elidinis' ward": 1 }
+  },
+  "Elysian spirit shield": {
+   "also": [],
+   "parts": { "Elysian sigil": 1, "Holy elixir": 1, "Spirit shield": 1 }
+  },
+  "Emberlight": {
+   "also": [],
+   "parts": { "Tormented synapse": 1 }
+  },
+  "Eternal boots": {
+   "also": ["Avernic treads (et)", "Avernic treads (pr)(et)", "Avernic treads (pe)(et)", "Avernic treads (max)"],
+   "parts": { "Eternal crystal": 1 }
+  },
+  "Ferocious gloves": {
+   "also": [],
+   "parts": { "Hydra leather": 1 }
+  },
+  "Harmonised Nightmare staff": {
+   "also": [],
+   "parts": { "Harmonised orb": 1, "Nightmare staff": 1 }
+  },
+  "Heavy ballista": {
+   "also": [],
+   "parts": { "Ballista limbs": 1, "Ballista spring": 1, "Heavy frame": 1, "Monkey tail": 1 }
+  },
+  "Infernal axe": {
+   "also": [],
+   "parts": { "Dragon axe": 1, "Smouldering stone": 1 }
+  },
+  "Infernal pickaxe": {
+   "also": [],
+   "parts": { "Dragon pickaxe": 1, "Smouldering stone": 1 }
+  },
+  "Keris partisan of amascut": {
+   "also": [],
+   "parts": { "Jewel of Amascut": 1 }
+  },
+  "Keris partisan of breaching": {
+   "also": [],
+   "parts": { "Breach of the Scarab": 1 }
+  },
+  "Keris partisan of corruption": {
+   "also": [],
+   "parts": { "Eye of the Corruptor": 1 }
+  },
+  "Keris partisan of the sun": {
+   "also": [],
+   "parts": { "Jewel of the Sun": 1 }
+  },
+  "Kodai wand": {
+   "also": [],
+   "parts": { "Kodai insignia": 1 }
+  },
+  "Light ballista": {
+   "also": [],
+   "parts": { "Ballista limbs": 1, "Ballista spring": 1, "Light frame": 1, "Monkey tail": 1 }
+  },
+  "Magus ring": {
+   "also": [],
+   "parts": { "Magus vestige": 1, "Seers ring": 1 }
+  },
+  "Malediction ward": {
+   "also": [],
+   "parts": { "Malediction shard 1": 1, "Malediction shard 2": 1, "Malediction shard 3": 1 }
+  },
+  "Necklace of rupture": {
+   "also": [],
+   "parts": { "Elder venator fang": 1, "Zenyte shard": 1 }
+  },
+  "Neitiznot faceguard": {
+   "also": [],
+   "parts": { "Basilisk jaw": 1 }
+  },
+  "Noxious halberd": {
+   "also": [],
+   "parts": { "Noxious blade": 1, "Noxious point": 1, "Noxious pommel": 1 }
+  },
+  "Odium ward": {
+   "also": [],
+   "parts": { "Odium shard 1": 1, "Odium shard 2": 1, "Odium shard 3": 1 }
+  },
+  "Pegasian boots": {
+   "also": ["Avernic treads (pe)", "Avernic treads (pr)(pe)", "Avernic treads (pe)(et)", "Avernic treads (max)"],
+   "parts": { "Pegasian crystal": 1 }
+  },
+  "Primordial boots": {
+   "also": ["Avernic treads (pr)", "Avernic treads (pr)(pe)", "Avernic treads (pr)(et)", "Avernic treads (max)"],
+   "parts": { "Primordial crystal": 1 }
+  },
+  "Purging staff": {
+   "also": [],
+   "parts": { "Tormented synapse": 1 }
+  },
+  "Ring of suffering": {
+   "also": [],
+   "parts": { "Zenyte shard": 1 }
+  },
+  "Saradomin godsword": {
+   "also": [],
+   "parts": { "Godsword shard 1": 1, "Godsword shard 2": 1, "Godsword shard 3": 1, "Saradomin hilt": 1 }
+  },
+  "Scorching bow": {
+   "also": [],
+   "parts": { "Tormented synapse": 1 }
+  },
+  "Serpentine helm": {
+   "also": [],
+   "parts": { "Serpentine visage": 1 }
+  },
+  "Soulreaper axe": {
+   "also": [],
+   "parts": { "Executioner's axe head": 1, "Eye of the Duke": 1, "Leviathan's lure": 1, "Siren's staff": 1 }
+  },
+  "Spectral spirit shield": {
+   "also": [],
+   "parts": { "Holy elixir": 1, "Spectral sigil": 1, "Spirit shield": 1 }
+  },
+  "Staff of Light": {
+   "also": [],
+   "parts": { "Saradomin's light": 1, "Staff of the Dead": 1 }
+  },
+  "Toxic Staff of the Dead": {
+   "also": [],
+   "parts": { "Magic fang": 1, "Staff of the Dead": 1 }
+  },
+  "Toxic blowpipe": {
+   "also": [],
+   "parts": { "Tanzanite fang": 1 }
+  },
+  "Trident of the Swamp": {
+   "also": [],
+   "parts": { "Magic fang": 1, "Trident of the Seas": 1 }
+  },
+  "Twinflame staff": {
+   "also": [],
+   "parts": { "Fire element staff crown": 1, "Ice element staff crown": 1 }
+  },
+  "Ultor ring": {
+   "also": [],
+   "parts": { "Berserker ring": 1, "Ultor vestige": 1 }
+  },
+  "Ursine chainmace": {
+   "also": [],
+   "parts": { "Claws of Callisto": 1, "Viggora's chainmace": 1 }
+  },
+  "Venator bow": {
+   "also": [],
+   "parts": { "Venator shard": 5 }
+  },
+  "Venator ring": {
+   "also": [],
+   "parts": { "Archers ring": 1, "Venator vestige": 1 }
+  },
+  "Voidwaker": {
+   "also": [],
+   "parts": { "Voidwaker blade": 1, "Voidwaker gem": 1, "Voidwaker hilt": 1 }
+  },
+  "Volatile Nightmare staff": {
+   "also": [],
+   "parts": { "Nightmare staff": 1, "Volatile orb": 1 }
+  },
+  "Webweaver bow": {
+   "also": [],
+   "parts": { "Craw's bow": 1, "Fangs of Venenatis": 1 }
+  },
+  "Zamorak godsword": {
+   "also": [],
+   "parts": { "Godsword shard 1": 1, "Godsword shard 2": 1, "Godsword shard 3": 1, "Zamorak hilt": 1 }
+  },
+  "Zaryte crossbow": {
+   "also": [],
+   "parts": { "Armadyl crossbow": 1, "Nihil horn": 1 }
+  }
+ },
+ "halfway": { "Amulet of torture": ["Amulet of rancour"], "Arcane spirit shield": ["Elidinis' ward (f)"], "Blessed spirit shield": ["Elysian spirit shield", "Spectral spirit shield"], "Godsword blade": ["Armadyl godsword", "Bandos godsword", "Saradomin godsword", "Zamorak godsword", "Ancient godsword"], "Guardian boots": ["Echo boots"], "Necklace of anguish": ["Necklace of rupture"], "Tormented bracelet": ["Confliction gauntlets"] },
  "keep": ["Masori mask (f)", "Masori body (f)", "Masori chaps (f)", "Elidinis' ward (f)", "Avernic treads (max)", "Avernic treads (pr)", "Avernic treads (pe)", "Avernic treads (et)", "Avernic treads (pr)(pe)", "Avernic treads (pr)(et)", "Avernic treads (pe)(et)", "Salve amulet(ei)", "Ruby bolts (e)", "Diamond bolts (e)", "Ruby dragon bolts (e)", "Diamond dragon bolts (e)", "Diamond ascension bolts (e)", "Ruby ascension bolts (e)"],
  "made": {
   "Abyssal bludgeon": { "Bludgeon axon": 1, "Bludgeon claw": 1, "Bludgeon spine": 1 },
@@ -10,6 +321,7 @@
   "Amulet of torture": { "Zenyte shard": 1 },
   "Ancient godsword": { "Ancient hilt": 1, "Godsword shard 1": 1, "Godsword shard 2": 1, "Godsword shard 3": 1 },
   "Ancient sceptre": { "Ancient icon": 1 },
+  "Aquanite hopper": { "Aquanite tendon": 1 },
   "Arcane spirit shield": { "Arcane sigil": 1, "Holy elixir": 1, "Spirit shield": 1 },
   "Armadyl godsword": { "Armadyl hilt": 1, "Godsword shard 1": 1, "Godsword shard 2": 1, "Godsword shard 3": 1 },
   "Avernic defender": { "Avernic defender hilt": 1, "Dragon defender": 1 },
