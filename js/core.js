@@ -164,6 +164,7 @@ const Core = (() => {
   // ---- gear planner
   const SLOTS = ["head", "cape", "neck", "ammo", "weapon", "body", "shield", "legs", "hands", "feet", "ring", "special"];
   const noBuild = /^Masori .*\(f\)$/; // also needs armadylean plates, so never assumed
+  const easyPart = { "Dragon defender": 1 }; // anyone can get one, so it never blocks or uses up a build
   function ladder(bossId, setup, slot, opt) {
     const G = D.gear, list = (setup.slots[slot] || []).concat(G.fallback[setup.style][slot] || []), seen = {};
     return list.filter(i => !seen[i] && (seen[i] = 1) && (opt.task || !G.onTaskOnly.includes(i)) && (G.undead.includes(bossId) || !G.undeadOnly.includes(i)));
@@ -182,8 +183,8 @@ const Core = (() => {
     const it = D.items[item];
     if ((P.mine[player] || {})[item] > 0) return "own";
     if ((it.trade || !usedIn[item]) && P.pool[item] > 0) { if (!infinite(item)) P.pool[item]--; return "own"; }
-    const r = recipes[item];
-    if (r && !noBuild.test(item) && Object.keys(r).every(k => (P.pool[k] || 0) >= r[k])) { for (const k in r) P.pool[k] -= r[k]; return "build"; }
+    const r = recipes[item], parts = Object.keys(r || {}).filter(k => !easyPart[k]);
+    if (r && !noBuild.test(item) && parts.every(k => (P.pool[k] || 0) >= r[k])) { for (const k of parts) P.pool[k] -= r[k]; return "build"; }
     return null;
   }
   // order: player ids, best gear first. pick: {player: setup index} when the boss needs only one style.
