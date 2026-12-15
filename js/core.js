@@ -63,7 +63,9 @@ const Core = (() => {
   }
 
   // ---- ownership
-  function ownership(state) {
+  // "bis" or "other". The team can move an item; otherwise the data decides. Only normal gear is sorted.
+  const group = (state, item) => D.items[item].type !== "gear" ? "bis" : (state.cats || {})[slug(item)] || (D.items[item].bis ? "bis" : "other");
+  function ownership(state, bisOnly) {
     const raw = {}, imp = {}, man = {};
     for (const h of HOLDERS) {
       raw[h] = {}; imp[h] = {}; man[h] = {};
@@ -77,23 +79,23 @@ const Core = (() => {
     const sets = (state.settings || {}).goal || 5; // how many full sets the group wants unless an item has its own number
     const baseGoal = item => (D.items[item].goal ?? 1) * sets;
     const goal = item => (state.goals || {})[slug(item)] ?? baseGoal(item); // 0 means done, no more wanted
-    const lacking = item => Math.max(0, goal(item) - total(item));
-    let B; const build = () => B || (B = builds(raw, lacking, total));
+    const lacking = item => bisOnly && group(state, item) !== "bis" ? 0 : Math.max(0, goal(item) - total(item));
+    let B; const build = () => B || (B = builds(raw, lacking, total, f => group(state, f) === "bis"));
     // a piece is needed as often as the unfinished items call for it
     const need = item => Math.max(D.items[item].type === "part" ? 0 : lacking(item), partOf[item] ? build().short[item] || 0 : 0);
     const parts = item => finished[item] ? build().items[item] || null : null;
     const progress = item => { const g = goal(item); return lacking(item) ? Math.min(1, (total(item) + (parts(item) ? parts(item).done : 0)) / g) : 1; };
     return { raw, imp, man, count, total, goal, baseGoal, sets, need, lacking, parts, progress };
   }
-  // Hands out loose pieces one copy at a time, always to the copy closest to done, so a piece is never counted twice.
-  function builds(raw, lacking, total) {
+  // Hands out loose pieces one copy at a time, best-in-slot items first and then the copy closest to done, so a piece is never counted twice.
+  function builds(raw, lacking, total, first) {
     const sum = i => HOLDERS.reduce((t, h) => t + (raw[h][i] || 0), 0), loose = {}, half = {}, short = {}, items = {};
     for (const k in partOf) loose[k] = sum(k);
     for (const p in D.variants.halfway) half[p] = sum(p);
     const open = Object.keys(finished).filter(f => lacking(f)).map(f => {
       const P = finished[f].parts;
       items[f] = { left: lacking(f), done: 0, ready: 0, next: null, size: Object.values(P).reduce((a, b) => a + b, 0), short: {} };
-      return { f, P, it: items[f], own: total(f), halves: Object.keys(half).filter(p => D.variants.halfway[p].includes(f)).sort((a, b) => Object.keys(recipes[b]).length - Object.keys(recipes[a]).length) };
+      return { f, P, it: items[f], own: total(f), first: first(f) ? 1 : 0, halves: Object.keys(half).filter(p => D.variants.halfway[p].includes(f)).sort((a, b) => Object.keys(recipes[b]).length - Object.keys(recipes[a]).length) };
     });
     const look = o => {
       const via = o.halves.find(p => half[p] > 0), got = {}; let n = 0;
@@ -102,7 +104,7 @@ const Core = (() => {
     };
     for (;;) {
       let best = null;
-      for (const o of open) if (o.it.left) { const c = look(o); if (c.n && (!best || c.f > best.f || (c.f === best.f && o.own < best.o.own))) best = c; }
+      for (const o of open) if (o.it.left) { const c = look(o); if (c.n && (!best || o.first > best.o.first || (o.first === best.o.first && (c.f > best.f || (c.f === best.f && o.own < best.o.own))))) best = c; }
       if (!best) break;
       const { o, via, got } = best; o.it.left--; o.own++; o.it.done += best.f;
       for (const k in got) loose[k] -= Math.max(0, got[k] - (via && recipes[via][k] || 0));
@@ -307,6 +309,6 @@ const Core = (() => {
       .sort((a, b) => a.hours / a.sum - b.hours / b.sum);
   }
   return { init, canon, known, slug, parseExport, ownership, counts, parseRate, bossSource, bossKph, womKph, raidSetup, allSources, ranking, simulate, expectedKills, plan, upgrades, ladder, SLOTS, HOLDERS, PLAYERS,
-    get data() { return D; }, get sections() { return sections; }, name: s => bySlug[s], recipes: () => recipes, finished: i => finished[i], partOf: i => partOf[i] || [], usedIn: i => countsAs[i] || [] };
+    get data() { return D; }, get sections() { return sections; }, name: s => bySlug[s], recipes: () => recipes, finished: i => finished[i], partOf: i => partOf[i] || [], group, usedIn: i => countsAs[i] || [] };
 })();
 if (typeof module !== "undefined") module.exports = Core;

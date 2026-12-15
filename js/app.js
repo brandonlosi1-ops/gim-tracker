@@ -3,8 +3,8 @@
   const $ = s => document.querySelector(s), main = $("#main"), dlg = $("#dlg");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const PAGES = [["items", "Items"], ["time", "Time to get"], ["raids", "Raids"], ["gear", "Gear"], ["team", "Team & import"]];
-  const ui = { q: "", show: "all", boss: "", player: "", extras: false, rankAll: false, gearBoss: "vardorvis", size: 5, task: false, pick: {}, impWho: "p1", allUp: null, dlgItem: null, text: "", impMsg: "" };
-  let wom = null, own = null, page = "items", pending = false, pressing = false;
+  const ui = { q: "", tab: "bis", timeAll: false, show: "all", boss: "", player: "", extras: false, rankAll: false, gearBoss: "vardorvis", size: 5, task: false, pick: {}, impWho: "p1", allUp: null, dlgItem: null, text: "", impMsg: "" };
+  let wom = null, own = null, ownBis = null, page = "items", pending = false, pressing = false;
   const S = () => Store.state, I = n => Core.data.items[n];
   const name = h => h === "gs" ? "Group Storage" : ((S().names || {})[h] || "Player " + h[1]);
   const fmt = (n, d = 1) => n == null || !isFinite(n) ? "–" : n.toLocaleString("en-US", { maximumFractionDigits: n >= 100 ? 0 : d });
@@ -47,23 +47,27 @@
   }
   function itemCard(i) {
     const t = own.total(i), g = own.goal(i), who = Core.HOLDERS.filter(h => own.count(h, i)), man = Core.HOLDERS.some(h => own.man[h][i] || Object.keys((Core.finished(i) || { parts: {} }).parts).some(k => own.man[h][k]) || Core.usedIn(i).some(([p]) => own.man[h][p]));
-    return `<div class="item ${own.progress(i) >= 1 ? "own" : own.progress(i) > 0 ? "part" : "miss"}">${icon(i, "", t)}<div class="n"><button data-act="item" data-v="${esc(i)}">${esc(i)}</button><div class="small dim">${who.length ? who.map(h => esc(name(h)) + (own.count(h, i) > 1 ? " ×" + own.count(h, i) : "")).join(", ") : g ? "Missing" : "None held"}${g !== 1 ? ` <button class="link num" data-act="item" data-v="${esc(i)}" title="Change how many you want">${g ? `${t} of ${g}` : "Done"}</button>` : ""} ${man ? '<span class="tag man">manual</span>' : ""}</div>${partLine(i)}</div><button data-act="item" data-v="${esc(i)}" aria-label="We got this: ${esc(i)}">We got this</button></div>`;
+    return `<div class="item ${own.progress(i) >= 1 ? "own" : own.progress(i) > 0 ? "part" : "miss"}">${icon(i, "", t)}<div class="n"><button data-act="item" data-v="${esc(i)}">${esc(i)}</button><div class="small dim">${who.length ? who.map(h => esc(name(h)) + (own.count(h, i) > 1 ? " ×" + own.count(h, i) : "")).join(", ") : g ? "Missing" : "None held"}${g !== 1 ? ` <button class="link num" data-act="item" data-v="${esc(i)}" title="Change how many you want">${g ? `${t} of ${g}` : "Done"}</button>` : ""} ${I(i).trade || I(i).type !== "gear" ? "" : '<span class="tag">untradeable</span> '}${man ? '<span class="tag man">manual</span>' : ""}</div>${partLine(i)}</div><button data-act="item" data-v="${esc(i)}" aria-label="We got this: ${esc(i)}">We got this</button></div>`;
   }
+  const TABS = [["bis", "Best in slot"], ["unt", "Untradeable BiS"], ["other", "Not BiS"], ["all", "Everything"]];
+  const inTab = (i, t) => t === "all" || (Core.group(S(), i) === "other" ? t === "other" : t === (I(i).trade ? "bis" : "unt"));
+  const inView = i => ui.q ? true : inTab(i, ui.tab); // searching looks in every tab
   function itemList() {
     const q = ui.q.toLowerCase(); let html = "";
     for (const s of Core.sections) {
       if (ui.boss && ui.boss !== s.id) continue;
       const hit = s.name.toLowerCase().includes(q);
-      const items = s.items.filter(i => visible(i) && (!q || hit || i.toLowerCase().includes(q) || Object.keys((Core.finished(i) || { parts: {} }).parts).some(k => k.toLowerCase().includes(q))) && ({ all: true, missing: own.progress(i) < 1, none: !own.progress(i) && !own.total(i), owned: own.progress(i) >= 1 })[ui.show] && (!ui.player || own.count(ui.player, i)));
+      const items = s.items.filter(i => visible(i) && inView(i) && (!q || hit || i.toLowerCase().includes(q) || Object.keys((Core.finished(i) || { parts: {} }).parts).some(k => k.toLowerCase().includes(q))) && ({ all: true, missing: own.progress(i) < 1, none: !own.progress(i) && !own.total(i), owned: own.progress(i) >= 1 })[ui.show] && (!ui.player || own.count(ui.player, i)));
       if (!items.length) continue;
-      const p = progress(s.items);
+      items.sort((a, b) => (ui.tab === "other" && !ui.q) * (I(b).trade - I(a).trade));
+      const p = progress(s.items.filter(inView));
       html += `<section class="panel boss"><div class="head"><div><h2>${esc(s.name)}</h2> ${reqTags(s)}</div><div class="row" style="align-items:center"><span class="num small">${p.n ? `${p.pct}% (${p.d} of ${p.n} done)` : "Extras only"}</span><div class="meter"><i style="width:${p.pct}%"></i></div></div></div><div class="grid">${items.map(itemCard).join("")}</div></section>`;
     }
     return html || `<p class="empty">No items match these filters.</p>`;
   }
   function pageItems() {
-    const p = progress(Core.sections.flatMap(s => s.items));
-    return `<section class="panel total"><b class="num">${p.pct}%</b><span>${p.d} of ${p.n} items have as many as you want</span><div class="meter"><i style="width:${p.pct}%"></i></div></section>
+    const all = Core.sections.flatMap(s => s.items), p = progress(all.filter(i => inTab(i, ui.tab)));
+    return `<div class="tabs" role="group" aria-label="Item category">${TABS.map(([k, n]) => `<button data-act="tab" data-v="${k}" aria-pressed="${ui.tab === k}">${n} <span class="num">${progress(all.filter(i => inTab(i, k))).pct}%</span></button>`).join("")}</div><section class="panel total"><b class="num">${p.pct}%</b><span>${p.d} of ${p.n} items have as many as you want</span><div class="meter"><i style="width:${p.pct}%"></i></div></section>
     <section class="panel filters row"><input type="search" id="q" aria-label="Search items or bosses" placeholder="Search items or bosses" value="${esc(ui.q)}">
       <select data-ui="show" aria-label="Status">${opt("all", "Everything", ui.show)}${opt("missing", "Still need more", ui.show)}${opt("none", "Have none", ui.show)}${opt("owned", "Have enough", ui.show)}</select>
       <select data-ui="boss" aria-label="Boss">${opt("", "All bosses", ui.boss)}${Core.sections.map(s => opt(s.id, s.name, ui.boss)).join("")}</select>
@@ -80,20 +84,21 @@
       ${Store.canEdit ? "" : `<p><button data-act="unlock">Unlock editing</button></p>`}
       <div class="scroll"><table><tr><th>Holder</th><th class="r">Bank import</th><th class="r">Manual</th><th class="r">Fix</th></tr>${Core.HOLDERS.map(h => { const m = own.man[h][i] || 0; return `<tr><td>${esc(name(h))}</td><td class="r">${own.imp[h][i] || 0}</td><td class="r">${m ? `<span class="tag man">${m > 0 ? "+" : ""}${m}</span> <button class="link small" data-act="clearman" data-h="${h}"${ed()}>clear</button>` : "0"}</td><td><div class="pm"><button data-act="adj" data-h="${h}" data-n="-1" aria-label="Remove one from ${esc(name(h))}"${own.raw[h][i] ? ed() : " disabled"}>−</button><button data-act="adj" data-h="${h}" data-n="1" aria-label="Add one to ${esc(name(h))}"${ed()}>+</button></div></td></tr>`; }).join("")}</table></div>
       ${products.length ? `<p class="small dim">Also counted from: ${products.map(([p]) => esc(p)).join(", ")}.</p>` : ""}${parts && !fin ? `<p class="small dim">Made from: ${Object.keys(parts).map(k => (parts[k] > 1 ? parts[k] + " × " : "") + esc(k)).join(", ")}.</p>` : ""}
-      ${!into.length && (src.length || fin) ? `<form data-form="goal" class="row" style="margin-top:12px"><label class="f">How many the group wants<input type="number" name="goal" min="0" max="999" value="${own.goal(i)}"${ed()}></label><button${ed()}>Save</button></form><p class="small dim">Enter 0 if you are done with this item, for example when everyone has used theirs.</p>${it.why ? `<p class="small dim">${esc(it.why)}${it.goal ? ` The default is ${it.goal} for each of ${own.sets} sets.` : ""}</p>` : ""}` : ""}${src.length ? `
+      ${it.type === "gear" ? `<div class="row" style="margin-top:12px"><label class="f">List<select data-cat="${esc(i)}"${ed()}>${opt("bis", "Best in slot", Core.group(S(), i))}${opt("other", "Not best in slot", Core.group(S(), i))}</select></label></div><p class="small dim">${it.bis ? esc(it.bis) : "Not the first choice in any boss setup."}${it.trade ? "" : " Untradeable."}</p>` : ""}${!into.length && (src.length || fin) ? `<form data-form="goal" class="row" style="margin-top:12px"><label class="f">How many the group wants<input type="number" name="goal" min="0" max="999" value="${own.goal(i)}"${ed()}></label><button${ed()}>Save</button></form><p class="small dim">Enter 0 if you are done with this item, for example when everyone has used theirs.</p>${it.why ? `<p class="small dim">${esc(it.why)}${it.goal ? ` The default is ${it.goal} for each of ${own.sets} sets.` : ""}</p>` : ""}` : ""}${src.length ? `
       <div class="scroll"><table><tr>${fin ? "<th>Part</th>" : ""}<th>Source</th><th class="r">Rate</th><th class="r">Expected kills</th><th class="r">Expected time</th></tr>${src.join("")}</table></div>` : ""}`;
     if (!dlg.open) dlg.showModal();
   }
 
   // ---------- time
+  const allOwn = () => own;
   function pageTime() {
-    const R = Core.ranking(S(), wom, own), list = ui.rankAll ? R : R.slice(0, 20);
+    const own = ui.timeAll ? allOwn() : ownBis, R = Core.ranking(S(), wom, own), list = ui.rankAll ? R : R.slice(0, 20);
     const rows = Core.allSources(S(), wom).map(s => { const miss = s.drops.filter(d => own.need(d.item) && Core.counts(S(), d.item)).length, sim = miss ? Core.simulate(s, S(), own) : null; return { s, miss, sim, h: miss ? sim.avg / s.kph : 1e9 }; }).sort((a, b) => a.h - b.h);
-    return `<section class="panel"><h2>Fastest next items</h2><p class="dim small">Sorted by the average time to get every copy you still want (the × number). Each item uses its quickest source. Items built from parts add up the time for every part you still need.</p>${R.length ? `<div class="scroll"><table><tr><th>Item</th><th>From</th><th class="r">Expected kills</th><th class="r">Expected time</th></tr>${list.map(r => `<tr><td><div class="it">${icon(r.item, "s")}<span>${btn(r.item)}${r.need > 1 ? ` <span class="dim">×${r.need}</span>` : ""}${r.short ? `<br><span class="small dim">Need: ${Object.keys(r.short).map(k => (r.short[k] > 1 ? r.short[k] + " × " : "") + esc(k)).join(", ")}</span>` : ""}</span></div></td><td>${r.from && r.from.length > 1 ? r.from.map(x => esc(x.src.name)).join(", ") : esc(r.src.name)}${r.src.team && !(r.from && r.from.length > 1) ? ` <span class="dim">(team of ${r.src.team})</span>` : ""}<br>${r.from ? [...new Set(r.from.map(x => reqTags(x.src)))].join(" ") : reqTags(r.src)}</td><td class="r">${fmt(r.kills, 0)}</td><td class="r">${hrs(r.hours)}</td></tr>`).join("")}</table></div>${R.length > 20 ? `<p><button data-act="rankall">${ui.rankAll ? "Show the top 20" : `Show all ${R.length}`}</button></p>` : ""}` : `<p class="empty">You have everything you want.</p>`}</section>
+    return `<section class="panel"><h2>Fastest next items</h2><p class="dim small">Sorted by the average time to get every copy you still want (the × number). Each item uses its quickest source. Items built from parts add up the time for every part you still need.</p><p><label class="c"><input type="checkbox" data-ui="timeAll"${ui.timeAll ? " checked" : ""}> Include items that are not best in slot</label></p>${R.length ? `<div class="scroll"><table><tr><th>Item</th><th>From</th><th class="r">Expected kills</th><th class="r">Expected time</th></tr>${list.map(r => `<tr><td><div class="it">${icon(r.item, "s")}<span>${btn(r.item)}${r.need > 1 ? ` <span class="dim">×${r.need}</span>` : ""}${r.short ? `<br><span class="small dim">Need: ${Object.keys(r.short).map(k => (r.short[k] > 1 ? r.short[k] + " × " : "") + esc(k)).join(", ")}</span>` : ""}</span></div></td><td>${r.from && r.from.length > 1 ? r.from.map(x => esc(x.src.name)).join(", ") : esc(r.src.name)}${r.src.team && !(r.from && r.from.length > 1) ? ` <span class="dim">(team of ${r.src.team})</span>` : ""}<br>${r.from ? [...new Set(r.from.map(x => reqTags(x.src)))].join(" ") : reqTags(r.src)}</td><td class="r">${fmt(r.kills, 0)}</td><td class="r">${hrs(r.hours)}</td></tr>`).join("")}</table></div>${R.length > 20 ? `<p><button data-act="rankall">${ui.rankAll ? "Show the top 20" : `Show all ${R.length}`}</button></p>` : ""}` : `<p class="empty">You have everything you want.</p>`}</section>
     <section class="panel"><h2>Time to finish each boss</h2><p class="dim small">Average of 2,000 simulated grinds until you have every copy you want. "80% done by" is the time that covers 4 out of 5 of them. Change kills per hour to match what you really get.</p><div class="scroll"><table><tr><th>Boss</th><th class="r">Drops needed</th><th>Kills per hour</th><th class="r">To finish</th><th class="r">80% done by</th></tr>${rows.map(({ s, miss, sim }) => {
       const b = Core.data.bosses.find(x => x.id === s.id), mine = (S().rates || {})[s.id];
       const rate = b ? `<div class="row nw"><input type="number" step="any" min="0.01" data-rate="${s.id}" value="${s.kph}" aria-label="Kills per hour at ${esc(s.name)}"${ed()}><span class="small dim">${mine ? `<button class="link" data-act="resetrate" data-v="${s.id}"${ed()}>${b.wom ? "Reset to WOM default" : "Reset to estimate"}</button>` : b.wom ? "WOM" : '<span class="tag">estimate</span>'}</span></div>` : `<span class="num">${fmt(s.kph)}</span> <a class="small" href="#raids">${s.team === 1 ? "solo" : "team of " + s.team}</a>`;
-      return `<tr><td><b>${esc(s.name)}</b> ${reqTags(s)}${b && b.note ? `<div class="small dim">${esc(b.note)}</div>` : ""}</td><td class="r">${miss || '<span class="good">Done</span>'}</td><td>${rate}</td><td class="r">${miss ? hrs(sim.avg / s.kph) : "–"}</td><td class="r">${miss ? hrs(sim.p80 / s.kph) : "–"}</td></tr>`;
+      return `<tr><td><b>${esc(s.name)}</b> ${reqTags(s)}${b && b.note ? `<div class="small dim">${esc(b.note)}</div>` : ""}</td><td class="r">${miss || '<span class="good">Nothing</span>'}</td><td>${rate}</td><td class="r">${miss ? hrs(sim.avg / s.kph) : "–"}</td><td class="r">${miss ? hrs(sim.p80 / s.kph) : "–"}</td></tr>`;
     }).join("")}</table></div></section>`;
   }
 
@@ -101,9 +106,9 @@
   function pageRaids() {
     const ids = Object.keys(Core.data.raids), all = [];
     for (const id of ids) for (const t of Core.data.raids[id].teams) all.push(Core.raidSetup(id, S(), { team: t }));
-    const useful = s => s.drops.filter(d => d.unique && own.need(d.item)).reduce((a, d) => a + d.p, 0) * 6000 / s.minutes / s.team;
+    const useful = s => s.drops.filter(d => d.unique && ownBis.need(d.item)).reduce((a, d) => a + d.p, 0) * 6000 / s.minutes / s.team;
     all.sort((a, b) => b.uniquesPerPersonHour - a.uniquesPerPersonHour);
-    return `<section class="panel"><h2>Compare raid setups</h2><p class="dim small">Uniques per 100 person-hours is the fair comparison, because a 5-player raid uses five people's time. Points can only be compared within the same raid. Anything marked "estimate" is a starting guess, so replace it with your own times and points below.</p><div class="scroll"><table><tr><th>Setup</th><th class="r">Minutes</th><th class="r">Unique chance per raid</th><th class="r">Uniques per 100 person-hours</th><th class="r">Missing uniques per 100 person-hours</th><th class="r">Points per hour per person</th></tr>${all.map((s, i) => `<tr class="${i ? "" : "best"}"><td><b>${s.short}</b> ${s.inv ? s.inv + " " : ""}${s.team === 1 ? "solo" : "team of " + s.team} ${s.saved ? "" : '<span class="tag">estimate</span>'}</td><td class="r">${fmt(s.minutes)}</td><td class="r">${fmt(s.uniques * 100)}%</td><td class="r">${fmt(s.uniquesPerPersonHour * 100, 2)}</td><td class="r">${fmt(useful(s), 2)}</td><td class="r">${fmt(s.pointsPerHour, 0)}</td></tr>`).join("")}</table></div></section>` +
+    return `<section class="panel"><h2>Compare raid setups</h2><p class="dim small">Uniques per 100 person-hours is the fair comparison, because a 5-player raid uses five people's time. Points can only be compared within the same raid. Anything marked "estimate" is a starting guess, so replace it with your own times and points below.</p><div class="scroll"><table><tr><th>Setup</th><th class="r">Minutes</th><th class="r">Unique chance per raid</th><th class="r">Uniques per 100 person-hours</th><th class="r">Needed BiS uniques per 100 person-hours</th><th class="r">Points per hour per person</th></tr>${all.map((s, i) => `<tr class="${i ? "" : "best"}"><td><b>${s.short}</b> ${s.inv ? s.inv + " " : ""}${s.team === 1 ? "solo" : "team of " + s.team} ${s.saved ? "" : '<span class="tag">estimate</span>'}</td><td class="r">${fmt(s.minutes)}</td><td class="r">${fmt(s.uniques * 100)}%</td><td class="r">${fmt(s.uniquesPerPersonHour * 100, 2)}</td><td class="r">${fmt(useful(s), 2)}</td><td class="r">${fmt(s.pointsPerHour, 0)}</td></tr>`).join("")}</table></div></section>` +
       ids.map(id => {
         const s = Core.raidSetup(id, S()), r = s.raid, dr = s.drops.filter(d => Core.counts(S(), d.item) || d.unique).sort((a, b) => b.p - a.p);
         return `<section class="panel"><div class="head"><h2>${esc(s.name)}</h2><div>${reqTags(s)}</div></div><div class="row" style="margin-top:10px">
@@ -164,7 +169,7 @@
     $("#status").innerHTML = `<span class="${Store.status === "live" ? "good" : ""}">${st}</span>${Store.shared ? Store.canEdit ? '<button data-act="lock">Lock</button>' : '<button class="main" data-act="unlock">Unlock editing</button>' : ""}`;
   }
   function draw(force) {
-    own = Core.ownership(S()); head();
+    own = Core.ownership(S()); ownBis = Core.ownership(S(), true); head();
     const a = document.activeElement;
     if (!force && pressing) { pending = true; return; } // never swap out a button halfway through a click
     if (!force && a && main.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.type !== "checkbox") { pending = true; return; }
@@ -182,6 +187,7 @@
     clearman: d => save({ [manual(d.h, ui.dlgItem)]: null }, "Manual count cleared"),
     clearov: d => save({ [manual(d.h, d.v)]: null }, "Manual count cleared"),
     clearall: () => save(Object.fromEntries(overlaps().map(([h, i]) => [manual(h, i), null])), "Manual counts cleared"),
+    tab: d => { ui.tab = d.v; draw(true); },
     rankall: () => { ui.rankAll = !ui.rankAll; draw(true); },
     resetrate: d => save({ [`rates/${d.v}`]: null }, "Kill rate reset"), resetraid: d => save({ [`raids/${d.v}`]: null }, "Raid reset to estimate"),
     up: d => { const o = order(), i = o.indexOf(d.v); [o[i - 1], o[i]] = [o[i], o[i - 1]]; ui.allUp = null; save({ order: o.join(",") }); },
@@ -204,6 +210,7 @@
     const t = e.target, d = t.dataset;
     if (d.ui) { ui[d.ui] = t.type === "checkbox" ? t.checked : d.ui === "size" ? +t.value : t.value; if (d.ui === "gearBoss") ui.pick = {}; if (d.ui === "size" || d.ui === "task") ui.allUp = null; draw(true); }
     else if (d.pick) { ui.pick[d.pick] = +t.value; draw(true); }
+    else if (d.cat) save({ [`cats/${Core.slug(d.cat)}`]: t.value === (I(d.cat).bis ? "bis" : "other") ? null : t.value }, t.value === "bis" ? "Moved to best in slot" : "Moved to not best in slot");
     else if (d.rate) { const v = parseFloat(t.value); t.blur(); if (v > 0) save({ [`rates/${d.rate}`]: v }, "Kill rate saved"); else { toast("Kills per hour must be above 0."); draw(true); } }
     else if (d.raid) { let v = +t.value; if (d.k === "inv") v = Math.min(600, Math.max(150, Math.round(v / 5) * 5 || 300)); t.blur(); save({ [`raidSel/${d.raid}/${d.k}`]: v }); }
     else if (d.raidset) { const v = parseFloat(t.value); t.blur(); if (v > 0) save({ [`raids/${d.raidset}/${d.k}`]: v }, "Raid saved"); else { toast("Enter a number above 0."); draw(true); } }

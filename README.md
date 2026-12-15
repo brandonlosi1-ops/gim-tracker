@@ -8,6 +8,7 @@ Tracks which PvM items our group owns, how long the missing ones take, and who w
 2. **Edit:** click **Unlock editing** and enter the team passcode. Your browser remembers it.
 3. **Import your bank:** in RuneLite, install **Bank Memory**, open your bank, then right-click your bank in the plugin's side panel and copy the item data. On the site, go to **Team & import**, pick your name, paste, and click **Full update**.
 4. **Got a drop?** Find it on **Items**, click **We got this**, then click who has it. For a part, such as an Odium shard, click the part name under the finished item. Use + and − to fix mistakes.
+   **Items** is split into tabs: best in slot, untradeable best in slot, and not best in slot. To move an item, click its name and change **List**.
    To change how many you want of an item, click its name on **Items**. The default for all items is on **Team & import**.
 5. **After your next bank import**, check **Team & import** for manual items that are now in the import, and clear them so they are not counted twice.
 6. **Kill rates:** change kills per hour on **Time to get**, and raid times and points on **Raids**. Everyone sees the change.

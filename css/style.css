@@ -56,3 +56,4 @@ dialog{background:var(--panel);color:var(--text);border:2px solid var(--edge);pa
 #impmsg{margin:8px 0 0;color:var(--gold)}#impmsg:empty{display:none}
 .item.part{box-shadow:inset 3px 0 var(--gold)}
 .parts{margin-top:3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button[aria-pressed=true]{background:#6b430f;border-color:var(--gold);color:#fff}.tabs .num{color:var(--yellow);margin-left:4px}
