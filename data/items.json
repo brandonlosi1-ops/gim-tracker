@@ -520,7 +520,7 @@
   "Noxious point": { "icon": "Noxious point", "trade": false, "type": "part" },
   "Noxious pommel": { "icon": "Noxious pommel", "trade": false, "type": "part" },
   "Oathplate chest": { "bis": "Best in slot at Duke Sucellus, Grotesque Guardians, Hespori and 2 more.", "icon": "Oathplate chest", "slot": "body", "trade": true, "type": "gear" },
-  "Oathplate helm": { "icon": "Oathplate helm", "slot": "head", "trade": true, "type": "gear" },
+  "Oathplate helm": { "bis": "Your group counts this as best in slot for now.", "icon": "Oathplate helm", "slot": "head", "trade": true, "type": "gear" },
   "Oathplate legs": { "bis": "Best in slot at Duke Sucellus, Hespori, Skotizo and 1 more.", "icon": "Oathplate legs", "slot": "legs", "trade": true, "type": "gear" },
   "Oathplate shards": { "icon": "Oathplate shards 1", "trade": true, "type": "other" },
   "Obligator": { "bis": "Best in slot at Amoxliatl, Araxxor, Cerberus and 11 more.", "icon": "Obligator (uncharged)", "slot": "2h", "trade": true, "type": "gear" },
