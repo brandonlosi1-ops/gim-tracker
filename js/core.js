@@ -64,8 +64,8 @@ const Core = (() => {
     const cache = {};
     const total = item => cache[item] ?? (cache[item] = HOLDERS.reduce((t, h) => t + count(h, item), 0));
     const sets = (state.settings || {}).goal || 5; // how many full sets the group wants unless an item has its own number
-    const baseGoal = item => (D.items[item].goal || 1) * sets;
-    const goal = item => (state.goals || {})[slug(item)] || baseGoal(item);
+    const baseGoal = item => (D.items[item].goal ?? 1) * sets;
+    const goal = item => (state.goals || {})[slug(item)] ?? baseGoal(item); // 0 means done, no more wanted
     const need = item => Math.max(0, goal(item) - total(item));
     return { raw, imp, man, count, total, goal, baseGoal, sets, need };
   }

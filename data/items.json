@@ -1,5 +1,5 @@
 {
- "_help": "type gear counts toward completion. pet, jar, cosmetic and other are listed but hidden. equip is used only by the gear planner. trade=false means only its holder can wear it. goal is how many one finished set needs (1 if left out). The site multiplies it by the default amount on Team & import.",
+ "_help": "type gear counts toward completion. pet, jar, cosmetic and other are listed but hidden. equip is used only by the gear planner. trade=false means only its holder can wear it. goal is how many one finished set needs (1 if left out, 0 if no more are wanted). The site multiplies it by the default amount on Team & import.",
  "items": {
   "Abyssal bludgeon": { "icon": "Abyssal bludgeon", "slot": "2h", "trade": true, "type": "equip" },
   "Abyssal dagger": { "icon": "Abyssal dagger", "slot": "weapon", "trade": true, "type": "gear" },
@@ -60,7 +60,7 @@
   "Araxyte fang": { "icon": "Araxyte fang", "trade": false, "type": "gear" },
   "Araxyte head": { "icon": "Araxyte head", "trade": false, "type": "cosmetic" },
   "Araxyte venom sac": { "icon": "Araxyte venom sac", "trade": true, "type": "other" },
-  "Arcane prayer scroll": { "icon": "Arcane prayer scroll", "trade": true, "type": "gear" },
+  "Arcane prayer scroll": { "goal": 0, "icon": "Arcane prayer scroll", "trade": true, "type": "gear", "why": "Your group already has enough. They were used up when learning Augury." },
   "Arcane sigil": { "icon": "Arcane sigil", "trade": true, "type": "gear" },
   "Arcane spirit shield": { "icon": "Arcane spirit shield", "slot": "shield", "trade": true, "type": "equip" },
   "Archer helm": { "icon": "Archer helm", "slot": "head", "trade": true, "type": "equip" },
@@ -215,7 +215,7 @@
   "Deadeye prayer scroll": { "icon": "Deadeye prayer scroll", "trade": false, "type": "gear" },
   "Desiccated page": { "icon": "Desiccated page", "trade": false, "type": "other" },
   "Devout boots": { "icon": "Devout boots", "slot": "feet", "trade": true, "type": "equip" },
-  "Dexterous prayer scroll": { "icon": "Dexterous prayer scroll", "trade": true, "type": "gear" },
+  "Dexterous prayer scroll": { "goal": 0, "icon": "Dexterous prayer scroll", "trade": true, "type": "gear", "why": "Your group already has enough. They were used up when learning Rigour." },
   "Dharok's greataxe": { "icon": "Dharok's greataxe", "slot": "2h", "trade": false, "type": "gear" },
   "Dharok's helm": { "icon": "Dharok's helm 25", "slot": "head", "trade": false, "type": "gear" },
   "Dharok's platebody": { "icon": "Dharok's platebody", "slot": "body", "trade": false, "type": "gear" },

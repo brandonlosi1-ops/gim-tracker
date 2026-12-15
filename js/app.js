@@ -37,10 +37,10 @@
 
   // ---------- items
   const visible = i => Core.counts(S(), i) || ui.extras;
-  function progress(items) { const c = [...new Set(items)].filter(i => Core.counts(S(), i)), d = c.filter(i => !own.need(i)).length; return { d, n: c.length, pct: c.length ? Math.floor(100 * c.reduce((t, i) => t + Math.min(1, own.total(i) / own.goal(i)), 0) / c.length + 1e-9) : 0 }; }
+  function progress(items) { const c = [...new Set(items)].filter(i => Core.counts(S(), i)), d = c.filter(i => !own.need(i)).length; return { d, n: c.length, pct: c.length ? Math.floor(100 * c.reduce((t, i) => t + (own.need(i) ? own.total(i) / own.goal(i) : 1), 0) / c.length + 1e-9) : 0 }; }
   function itemCard(i) {
     const t = own.total(i), g = own.goal(i), who = Core.HOLDERS.filter(h => own.count(h, i)), man = Core.HOLDERS.some(h => own.man[h][i] || Core.usedIn(i).some(([p]) => own.man[h][p]));
-    return `<div class="item ${!own.need(i) ? "own" : t ? "part" : "miss"}">${icon(i, "", t)}<div class="n"><button data-act="item" data-v="${esc(i)}">${esc(i)}</button><div class="small dim">${who.length ? who.map(h => esc(name(h)) + (own.count(h, i) > 1 ? " ×" + own.count(h, i) : "")).join(", ") : "Missing"}${g > 1 ? ` <button class="link num" data-act="item" data-v="${esc(i)}" title="Change how many you want">${t} of ${g}</button>` : ""} ${man ? '<span class="tag man">manual</span>' : ""}</div></div><button data-act="item" data-v="${esc(i)}" aria-label="We got this: ${esc(i)}">We got this</button></div>`;
+    return `<div class="item ${!own.need(i) ? "own" : t ? "part" : "miss"}">${icon(i, "", t)}<div class="n"><button data-act="item" data-v="${esc(i)}">${esc(i)}</button><div class="small dim">${who.length ? who.map(h => esc(name(h)) + (own.count(h, i) > 1 ? " ×" + own.count(h, i) : "")).join(", ") : g ? "Missing" : "None held"}${g !== 1 ? ` <button class="link num" data-act="item" data-v="${esc(i)}" title="Change how many you want">${g ? `${t} of ${g}` : "Done"}</button>` : ""} ${man ? '<span class="tag man">manual</span>' : ""}</div></div><button data-act="item" data-v="${esc(i)}" aria-label="We got this: ${esc(i)}">We got this</button></div>`;
   }
   function itemList() {
     const q = ui.q.toLowerCase(); let html = "";
@@ -72,7 +72,7 @@
       ${Store.canEdit ? "" : `<p><button data-act="unlock">Unlock editing</button></p>`}
       <div class="scroll"><table><tr><th>Holder</th><th class="r">Bank import</th><th class="r">Manual</th><th class="r">Fix</th></tr>${Core.HOLDERS.map(h => { const m = own.man[h][i] || 0; return `<tr><td>${esc(name(h))}</td><td class="r">${own.imp[h][i] || 0}</td><td class="r">${m ? `<span class="tag man">${m > 0 ? "+" : ""}${m}</span> <button class="link small" data-act="clearman" data-h="${h}"${ed()}>clear</button>` : "0"}</td><td><div class="pm"><button data-act="adj" data-h="${h}" data-n="-1" aria-label="Remove one from ${esc(name(h))}"${own.raw[h][i] ? ed() : " disabled"}>−</button><button data-act="adj" data-h="${h}" data-n="1" aria-label="Add one to ${esc(name(h))}"${ed()}>+</button></div></td></tr>`; }).join("")}</table></div>
       ${products.length ? `<p class="small dim">Also counted from: ${products.map(([p]) => esc(p)).join(", ")}.</p>` : ""}${parts ? `<p class="small dim">Made from: ${Object.keys(parts).map(k => (parts[k] > 1 ? parts[k] + " × " : "") + esc(k)).join(", ")}.</p>` : ""}
-      ${src.length ? `<form data-form="goal" class="row" style="margin-top:12px"><label class="f">How many the group wants<input type="number" name="goal" min="1" max="999" value="${own.goal(i)}"${ed()}></label><button${ed()}>Save</button></form>${it.why ? `<p class="small dim">${esc(it.why)} The default is ${it.goal} for each of ${own.sets} sets.</p>` : ""}
+      ${src.length ? `<form data-form="goal" class="row" style="margin-top:12px"><label class="f">How many the group wants<input type="number" name="goal" min="0" max="999" value="${own.goal(i)}"${ed()}></label><button${ed()}>Save</button></form><p class="small dim">Enter 0 if you are done with this item, for example when everyone has used theirs.</p>${it.why ? `<p class="small dim">${esc(it.why)}${it.goal ? ` The default is ${it.goal} for each of ${own.sets} sets.` : ""}</p>` : ""}
       <div class="scroll"><table><tr><th>Source</th><th class="r">Rate</th><th class="r">Expected kills</th><th class="r">Expected time</th></tr>${src.join("")}</table></div>` : ""}`;
     if (!dlg.open) dlg.showModal();
   }
@@ -214,7 +214,7 @@
     e.preventDefault(); const f = e.target, k = f.dataset.form;
     if (document.activeElement) document.activeElement.blur();
     if (k === "unlock") { const r = await Store.unlock(f.elements.pass.value.trim()); if (r === true) { dlg.close(); toast("Editing unlocked"); } else $("#perr").textContent = r; }
-    if (k === "goal") { const v = Math.round(+f.elements.goal.value); if (v > 0) save({ [`goals/${Core.slug(ui.dlgItem)}`]: v === own.baseGoal(ui.dlgItem) ? null : v }, "Amount saved"); }
+    if (k === "goal") { const v = Math.round(parseFloat(f.elements.goal.value)); if (v >= 0) save({ [`goals/${Core.slug(ui.dlgItem)}`]: v === own.baseGoal(ui.dlgItem) ? null : v }, "Amount saved"); }
     if (k === "sets") { const v = Math.round(+f.elements.sets.value); if (v > 0) save({ "settings/goal": v === 5 ? null : v }, "Default saved"); }
     if (k === "names") { const o = {}; Core.PLAYERS.forEach(p => o["names/" + p] = f.elements[p].value.trim() || null); save(o, "Names saved"); }
     if (k === "import") {
