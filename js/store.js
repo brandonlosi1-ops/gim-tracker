@@ -53,6 +53,8 @@ const Store = (() => {
       ready = true; ls.set(PASS, pass); onChange(); return true;
     } catch (e) { return "Could not reach the database. Check your connection."; }
   }
-  return { start, save, unlock, lock() { ls.del(PASS); onChange(); }, get state() { return state; }, get status() { return status; }, get shared() { return !!url; }, get firstTime() { return ready === false; },
+  // Imports made in this browser before the shared database was connected.
+  function earlier() { if (!url) return null; try { const s = JSON.parse(ls.get(LOCAL)); return s && s.imports && Object.keys(s.imports).length ? s : null; } catch (e) { return null; } }
+  return { start, save, unlock, earlier, lock() { ls.del(PASS); onChange(); }, get state() { return state; }, get status() { return status; }, get shared() { return !!url; }, get firstTime() { return ready === false; },
     get canEdit() { return !url || !!ls.get(PASS); } };
 })();

@@ -130,6 +130,11 @@
 
   // ---------- team
   function overlaps() { const out = []; for (const h of Core.HOLDERS) for (const i in own.man[h]) if (own.imp[h][i]) out.push([h, i, own.man[h][i]]); return out; }
+  const oldName = (s, h) => h === "gs" ? "Group Storage" : (s.names || {})[h] || "Player " + h[1];
+  function earlierPanel() {
+    const s = Store.earlier(); if (!s) return "";
+    return `<section class="panel"><h2>Earlier imports in this browser</h2><p class="small dim">These were made before the shared database was connected, so your team cannot see them. Download each one, then import it above under the right name.</p><div class="row">${Core.HOLDERS.filter(h => s.imports[h]).map(h => `<button data-act="oldtxt" data-h="${h}">Download ${esc(oldName(s, h))}</button>`).join("")}</div></section>`;
+  }
   function pageTeam() {
     const ov = overlaps(), c = (S().settings || {}).count || {};
     return `<section class="panel"><h2>Import a bank</h2><ol class="small"><li>In RuneLite, install <b>Bank Memory</b> from the Plugin Hub, log in and open your bank.</li><li>Open the Bank Memory side panel, right-click your bank in the list and choose the option that copies item data to the clipboard.</li><li>Pick your name below, paste, and click <b>Full update</b>.</li></ol>
@@ -138,7 +143,7 @@
       <p class="dim small">This replaces that player's imported items. Anything added with "We got this" is kept.</p>
       <div class="scroll"><table><tr><th>Holder</th><th>Last import</th><th class="r">Tracked items</th></tr>${Core.HOLDERS.map(h => { const m = (S().imports || {})[h]; return `<tr><td>${esc(name(h))}</td><td>${m && m.ts ? new Date(m.ts).toLocaleString() : "Never"}</td><td class="r">${Object.keys(own.raw[h]).filter(i => own.raw[h][i]).length}</td></tr>`; }).join("")}</table></div></section>
       ${ov.length ? `<section class="panel"><div class="head"><h2>Manual items now in a bank import</h2><button data-act="clearall"${ed()}>Clear all ${ov.length}</button></div><p class="small dim">These were added by hand and also appear in that holder's import, so they may be counted twice. Clear the ones that are the same item.</p><div class="scroll"><table>${ov.map(([h, i, n]) => `<tr><td><div class="it">${icon(i, "s")}${btn(i)}</div></td><td>${esc(name(h))}</td><td><span class="tag man">manual ${n > 0 ? "+" : ""}${n}</span></td><td class="r"><button data-act="clearov" data-h="${h}" data-v="${esc(i)}"${ed()}>Clear</button></td></tr>`).join("")}</table></div></section>` : ""}
-      <section class="panel"><h2>Player names</h2><form data-form="names" class="row" style="margin-top:8px">${Core.PLAYERS.map(p => `<label class="f">Player ${p[1]}<input name="${p}" maxlength="20" value="${esc((S().names || {})[p] || "")}" placeholder="Player ${p[1]}"${ed()}></label>`).join("")}<button class="main"${ed()}>Save names</button></form></section>
+      ${earlierPanel()}<section class="panel"><h2>Player names</h2><form data-form="names" class="row" style="margin-top:8px">${Core.PLAYERS.map(p => `<label class="f">Player ${p[1]}<input name="${p}" maxlength="20" value="${esc((S().names || {})[p] || "")}" placeholder="Player ${p[1]}"${ed()}></label>`).join("")}<button class="main"${ed()}>Save names</button></form></section>
       <section class="panel"><h2>What counts toward completion</h2><p class="small dim">Gear always counts. Tick anything else you want in the percentages and hours.</p><div class="row">${[["pet", "Pets"], ["jar", "Jars"], ["cosmetic", "Cosmetics"], ["other", "Other log items"]].map(([k, t]) => `<label class="c"><input type="checkbox" data-count="${k}"${c[k] ? " checked" : ""}${ed()}> ${t}</label>`).join("")}</div></section>
       <section class="panel"><h2>Backup</h2><div class="row" style="margin-top:8px"><button data-act="export">Export backup (JSON)</button><label class="f">Import a backup<input type="file" id="restore" accept=".json"${ed()}></label></div><p class="small dim">Importing a backup replaces everything for the whole team.</p></section>`;
   }
@@ -172,6 +177,11 @@
     resetrate: d => save({ [`rates/${d.v}`]: null }, "Kill rate reset"), resetraid: d => save({ [`raids/${d.v}`]: null }, "Raid reset to estimate"),
     up: d => { const o = order(), i = o.indexOf(d.v); [o[i - 1], o[i]] = [o[i], o[i - 1]]; ui.allUp = null; save({ order: o.join(",") }); },
     allup: () => { toast("Checking every boss…"); setTimeout(() => { ui.allUp = Core.upgrades(Object.keys(Core.data.gear.bosses), order().slice(0, ui.size), own, { task: ui.task }, Core.allSources(S(), wom)); draw(true); }, 50); },
+    oldtxt: d => {
+      const s = Store.earlier(), items = s.imports[d.h].items || {};
+      const text = "Item id\tItem name\tItem quantity\r\n" + Object.keys(items).filter(k => Core.name(k)).map(k => `0\t${Core.name(k)}\t${items[k]}\r\n`).join("");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" })); a.download = oldName(s, d.h).replace(/[^\w -]/g, "") + ".txt"; a.click();
+    },
     export: () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S(), null, 1)], { type: "application/json" })); a.download = `gim-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }
   };
   document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b) acts[b.dataset.act](b.dataset); else if (e.target === dlg) dlg.close(); });
