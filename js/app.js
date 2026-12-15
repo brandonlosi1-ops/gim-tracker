@@ -3,8 +3,8 @@
   const $ = s => document.querySelector(s), main = $("#main"), dlg = $("#dlg");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const PAGES = [["items", "Items"], ["time", "Time to get"], ["raids", "Raids"], ["gear", "Gear"], ["team", "Team & import"]];
-  const ui = { q: "", show: "all", boss: "", player: "", extras: false, rankAll: false, gearBoss: "vardorvis", size: 5, task: false, pick: {}, impWho: "p1", allUp: null, dlgItem: null, text: "" };
-  let wom = null, own = null, page = "items", pending = false;
+  const ui = { q: "", show: "all", boss: "", player: "", extras: false, rankAll: false, gearBoss: "vardorvis", size: 5, task: false, pick: {}, impWho: "p1", allUp: null, dlgItem: null, text: "", impMsg: "" };
+  let wom = null, own = null, page = "items", pending = false, pressing = false;
   const S = () => Store.state, I = n => Core.data.items[n];
   const name = h => h === "gs" ? "Group Storage" : ((S().names || {})[h] || "Player " + h[1]);
   const fmt = (n, d = 1) => n == null || !isFinite(n) ? "–" : n.toLocaleString("en-US", { maximumFractionDigits: n >= 100 ? 0 : d });
@@ -23,6 +23,7 @@
     if (!Store.canEdit) return unlockDialog();
     const r = await Store.save(changes);
     if (r === true) { if (ok) toast(ok); return true; }
+    if (r === "memory") { toast((ok ? ok + ". " : "") + "Your browser is blocking saved data, so this is lost when you close the page."); return true; }
     if (r === "locked" || r === "denied") unlockDialog(r === "denied" ? "The saved passcode was not accepted. Enter it again." : "");
     else toast("Could not save. Check your connection and try again.");
     return false;
@@ -133,7 +134,7 @@
     const ov = overlaps(), c = (S().settings || {}).count || {};
     return `<section class="panel"><h2>Import a bank</h2><ol class="small"><li>In RuneLite, install <b>Bank Memory</b> from the Plugin Hub, log in and open your bank.</li><li>Open the Bank Memory side panel, right-click your bank in the list and choose the option that copies item data to the clipboard.</li><li>Pick your name below, paste, and click <b>Full update</b>.</li></ol>
       <form data-form="import"><div class="row"><label class="f">Whose bank<select name="who">${Core.HOLDERS.map(h => opt(h, name(h), ui.impWho)).join("")}</select></label><label class="f">Or choose a saved text file<input type="file" name="file" accept=".txt,.tsv,.csv,text/plain"></label></div>
-      <label class="f" style="margin:10px 0">Bank Memory text<textarea name="text" placeholder="Item id&#9;Item name&#9;Item quantity">${esc(ui.text)}</textarea></label><button class="main"${ed()}>Full update</button></form>
+      <label class="f" style="margin:10px 0">Bank Memory text<textarea name="text" placeholder="Item id&#9;Item name&#9;Item quantity">${esc(ui.text)}</textarea></label><button class="main"${ed()}>Full update</button><p id="impmsg" role="status">${esc(ui.impMsg)}</p></form>
       <p class="dim small">This replaces that player's imported items. Anything added with "We got this" is kept.</p>
       <div class="scroll"><table><tr><th>Holder</th><th>Last import</th><th class="r">Tracked items</th></tr>${Core.HOLDERS.map(h => { const m = (S().imports || {})[h]; return `<tr><td>${esc(name(h))}</td><td>${m && m.ts ? new Date(m.ts).toLocaleString() : "Never"}</td><td class="r">${Object.keys(own.raw[h]).filter(i => own.raw[h][i]).length}</td></tr>`; }).join("")}</table></div></section>
       ${ov.length ? `<section class="panel"><div class="head"><h2>Manual items now in a bank import</h2><button data-act="clearall"${ed()}>Clear all ${ov.length}</button></div><p class="small dim">These were added by hand and also appear in that holder's import, so they may be counted twice. Clear the ones that are the same item.</p><div class="scroll"><table>${ov.map(([h, i, n]) => `<tr><td><div class="it">${icon(i, "s")}${btn(i)}</div></td><td>${esc(name(h))}</td><td><span class="tag man">manual ${n > 0 ? "+" : ""}${n}</span></td><td class="r"><button data-act="clearov" data-h="${h}" data-v="${esc(i)}"${ed()}>Clear</button></td></tr>`).join("")}</table></div></section>` : ""}
@@ -151,6 +152,7 @@
   function draw(force) {
     own = Core.ownership(S()); head();
     const a = document.activeElement;
+    if (!force && pressing) { pending = true; return; } // never swap out a button halfway through a click
     if (!force && a && main.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.type !== "checkbox") { pending = true; return; }
     pending = false;
     main.innerHTML = { items: pageItems, time: pageTime, raids: pageRaids, gear: pageGear, team: pageTeam }[page]();
@@ -176,6 +178,8 @@
   dlg.addEventListener("close", () => { ui.dlgItem = null; });
   document.addEventListener("error", e => { if (e.target.tagName === "IMG") e.target.style.visibility = "hidden"; }, true);
   document.addEventListener("input", e => { if (e.target.id === "q") { ui.q = e.target.value; $("#list").innerHTML = itemList(); } if (e.target.name === "text") ui.text = e.target.value; });
+  document.addEventListener("pointerdown", () => { pressing = true; }, true);
+  ["pointerup", "pointercancel"].forEach(t => document.addEventListener(t, () => setTimeout(() => { pressing = false; if (pending) draw(); }, 50), true));
   document.addEventListener("focusout", () => setTimeout(() => { if (pending) draw(); }, 150));
   document.addEventListener("change", async e => {
     const t = e.target, d = t.dataset;
@@ -203,9 +207,14 @@
     if (k === "names") { const o = {}; Core.PLAYERS.forEach(p => o["names/" + p] = f.elements[p].value.trim() || null); save(o, "Names saved"); }
     if (k === "import") {
       const r = Core.parseExport(f.elements.text.value), who = f.elements.who.value;
-      if (!r.rows) return toast("No bank items found. Paste the text exactly as Bank Memory copied it.");
-      ui.impWho = who;
-      if (await save({ [`imports/${who}`]: { ts: Date.now(), items: r.items } }, `${name(who)}: read ${r.rows} items, ${Object.keys(r.items).length} are tracked${r.bad ? `, ${r.bad} lines skipped` : ""}`)) { ui.text = ""; ui.allUp = null; draw(true); }
+      const say = m => { ui.impMsg = m; const p = $("#impmsg"); if (p) p.textContent = m; };
+      if (!r.rows) return say("No bank items found. Paste the text exactly as Bank Memory copied it.");
+      ui.impWho = who; say("Saving…");
+      const done = `Done. ${name(who)}: read ${r.rows} items, ${Object.keys(r.items).length} are tracked${r.bad ? `, ${r.bad} lines skipped` : ""}`;
+      try {
+        if (await save({ [`imports/${who}`]: { ts: Date.now(), items: r.items } }, done)) { ui.impMsg = $("#toast").textContent; ui.text = ""; ui.allUp = null; draw(true); }
+        else say("Not saved. " + (Store.canEdit ? "Check your connection and try again." : "Unlock editing, then try again."));
+      } catch (x) { say("Not saved. Error: " + x.message); }
     }
   });
   window.addEventListener("hashchange", route);
